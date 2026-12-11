@@ -226,3 +226,9 @@ def test_validation_reports_reply_divergence():
     rep = validate_phase3b([a, b])
     (c,) = [c for c in rep["checks"] if "same prompt tokens" in c["name"]]
     assert c["status"] == "FAIL"
+
+
+def test_single_policy_needs_no_rotation():
+    cells = [_cell("round_robin", s, 3.0, 0.3, 0) for s in range(2)]
+    rep = validate_phase3b(cells)
+    assert not any("rotated" in c["name"] and c["status"] == "FAIL" for c in rep["checks"])
