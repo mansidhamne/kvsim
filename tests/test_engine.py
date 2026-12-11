@@ -48,3 +48,16 @@ def test_every_request_gets_all_tokens():
     simulate_engine(reqs, COST, EngineConfig(max_num_batched_tokens=1024))
     assert all(len(r.token_times) == r.output_tokens for r in reqs)
     assert all(b >= a for r in reqs for a, b in zip(r.token_times, r.token_times[1:]))
+
+
+def test_selective_offload_keeps_small_images_in_place():
+    from kvsim.engine import EngineConfig, SimRequest, StepCost, simulate_engine
+    mk = lambda: [SimRequest("small", 0.0, 300, 0, 200, 4), SimRequest("big", 0.0, 1300, 0, 1200, 4)]
+    cost = StepCost(separate_encoder_per_image_token_s=1e-3)
+    reqs = mk()
+    simulate_engine(reqs, cost, EngineConfig(encoder="separate", offload_min_tokens=800))
+    small, big = reqs
+    assert big.ready_s > 1.1 and small.ready_s == 0.0      # only the big image went to the encoder
+    reqs = mk()
+    simulate_engine(reqs, cost, EngineConfig(encoder="separate"))
+    assert reqs[0].ready_s > 0                                # default: everything offloaded

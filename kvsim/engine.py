@@ -35,6 +35,7 @@ class StepCost:
     per_prefill_token_s: float = 9.0e-5 # per prefill token (GEMMs)
     attn_s: float = 3.2e-7              # x chunk x (done + chunk / 2): prefill attention
     encoder_per_image_token_s: float = 4.45e-4  # vision encoder, whole image at once
+    separate_encoder_per_image_token_s: float | None = None  # encoder-only instance (None: same)
     load_per_image_token_s: float = 2.0e-5      # read embeddings from the encoder instance (E+PD)
     ttft_overhead_s: float = 0.03       # HTTP, router, preprocessing outside the engine
 
@@ -47,6 +48,9 @@ class EngineConfig:
     # True: a step that runs a request's vision encoder does not also prefill that request's
     # tokens; its language-model prefill starts in the next step. False: same step.
     encoder_own_step: bool = True
+    # "separate" only: images with fewer uncached tokens than this are encoded in place by the
+    # engine (selective offload); 0 sends every image to the encoder instance
+    offload_min_tokens: int = 0
 
 
 @dataclass
@@ -77,13 +81,14 @@ class SimRequest:
         return [b - a for a, b in zip(t, t[1:])]
 
 
-def _separate_encoder(reqs: list[SimRequest], cost: StepCost) -> None:
-    """One FIFO encoder server in front of the engine."""
+def _separate_encoder(reqs: list[SimRequest], cost: StepCost, min_tokens: int = 0) -> None:
+    """One FIFO encoder server in front of the engine (images of >= min_tokens tokens only)."""
     free = 0.0
+    per_tok = cost.separate_encoder_per_image_token_s or cost.encoder_per_image_token_s
     for r in sorted(reqs, key=lambda r: r.arrival_s):
-        if r.image_tokens:
+        if r.image_tokens and r.image_tokens >= min_tokens:
             start = max(free, r.arrival_s)
-            free = start + cost.encoder_per_image_token_s * r.image_tokens
+            free = start + per_tok * r.image_tokens
             r.ready_s = free
             r.encoded = True
         else:
@@ -95,7 +100,7 @@ def simulate_engine(reqs: list[SimRequest], cost: StepCost, cfg: EngineConfig,
     """Run one engine over `reqs` (mutated in place with token times). Returns step statistics."""
     reqs = sorted(reqs, key=lambda r: r.arrival_s)
     if cfg.encoder == "separate":
-        _separate_encoder(reqs, cost)
+        _separate_encoder(reqs, cost, cfg.offload_min_tokens)
     else:
         for r in reqs:
             r.ready_s = r.arrival_s
@@ -130,7 +135,7 @@ def simulate_engine(reqs: list[SimRequest], cost: StepCost, cfg: EngineConfig,
                 r.encoded = True
                 if cfg.encoder_own_step:
                     continue
-            elif r.image_tokens and cfg.encoder == "separate":
+            elif r.image_tokens and cfg.encoder == "separate" and r.image_tokens >= cfg.offload_min_tokens:
                 load_tokens += r.image_tokens
             c = min(r.to_prefill, budget)
             chunks.append((r, c))

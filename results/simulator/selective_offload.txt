@@ -1,0 +1,37 @@
+Selective encoder offload on 1 encoder GPU + 1 LLM GPU (sim, cost calibration/results/step_cost_t4_selective.json, traces: encoder_split/fast load 1.2 seeds 0-1)
+== offload images >= 0 tokens
+load 0.60  attain 0.967  ttft_p90 1.46s  itl_p99 0.131s
+load 0.90  attain 0.945  ttft_p90 1.65s  itl_p99 0.275s
+load 1.20  attain 0.871  ttft_p90 1.97s  itl_p99 0.377s
+load 1.50  attain 0.561  ttft_p90 2.30s  itl_p99 0.514s
+predicted goodput: 1.0839000679618547 (exact)
+== offload images >= 300 tokens
+load 0.60  attain 0.970  ttft_p90 1.45s  itl_p99 0.147s
+load 0.90  attain 0.955  ttft_p90 1.61s  itl_p99 0.285s
+load 1.20  attain 0.854  ttft_p90 1.93s  itl_p99 0.394s
+load 1.50  attain 0.497  ttft_p90 2.26s  itl_p99 0.540s
+predicted goodput: 1.0622374510994168 (exact)
+== offload images >= 500 tokens
+load 0.60  attain 0.972  ttft_p90 1.44s  itl_p99 0.188s
+load 0.90  attain 0.953  ttft_p90 1.60s  itl_p99 0.318s
+load 1.20  attain 0.842  ttft_p90 1.89s  itl_p99 0.440s
+load 1.50  attain 0.395  ttft_p90 2.25s  itl_p99 0.589s
+predicted goodput: 1.044074694191335 (exact)
+== offload images >= 700 tokens
+load 0.60  attain 0.969  ttft_p90 1.40s  itl_p99 0.236s
+load 0.90  attain 0.945  ttft_p90 1.56s  itl_p99 0.351s
+load 1.20  attain 0.731  ttft_p90 1.91s  itl_p99 0.548s
+load 1.50  attain 0.200  ttft_p90 2.59s  itl_p99 0.908s
+predicted goodput: 0.9631636965287593 (exact)
+== offload images >= 900 tokens
+load 0.60  attain 0.964  ttft_p90 1.46s  itl_p99 0.301s
+load 0.90  attain 0.906  ttft_p90 1.68s  itl_p99 0.454s
+load 1.20  attain 0.466  ttft_p90 2.38s  itl_p99 0.811s
+load 1.50  attain 0.070  ttft_p90 3.66s  itl_p99 1.391s
+predicted goodput: 0.9043731481152057 (exact)
+== offload images >= 100000 tokens
+load 0.60  attain 0.940  ttft_p90 1.60s  itl_p99 0.380s
+load 0.90  attain 0.712  ttft_p90 2.13s  itl_p99 0.694s
+load 1.20  attain 0.156  ttft_p90 3.72s  itl_p99 1.349s
+load 1.50  attain 0.009  ttft_p90 17.47s  itl_p99 3.744s
+predicted goodput: 0.6529262969014813 (exact)

@@ -137,6 +137,7 @@ ENCODER_VARIANTS = (
 
 
 def main() -> None:
+    global EC_DIR
     ap = argparse.ArgumentParser()
     ap.add_argument("--mode", choices=["colocated", "epd"], required=True)
     ap.add_argument("--out", required=True, help="log folder")
@@ -147,11 +148,14 @@ def main() -> None:
     ap.add_argument("--proxy-script", default="/tmp/disagg_epd_proxy.py")
     ap.add_argument("--pd-graphs", action="store_true",
                     help="run the prefill+decode worker with CUDA graphs (no --enforce-eager)")
+    ap.add_argument("--ec-dir", default=EC_DIR, help="where the encoder hands embeddings to the "
+                    "LLM worker (e.g. /dev/shm/kvsim_ec to keep them in RAM)")
     ap.add_argument("--pd-extra", default="", help="extra vllm serve args for the PD worker, e.g. "
                     "'--max-num-batched-tokens 512'")
     ap.add_argument("--enc-fast", action="store_true",
                     help="try a compiled / CUDA-graph vision encoder first (vLLM >= 0.35), then eager")
     a = ap.parse_args()
+    EC_DIR = a.ec_dir
     out = Path(a.out)
     out.mkdir(parents=True, exist_ok=True)
     shutil.rmtree(EC_DIR, ignore_errors=True)

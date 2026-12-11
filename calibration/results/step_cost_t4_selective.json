@@ -1,0 +1,11 @@
+{
+ "base_s": 0.016,
+ "per_decode_s": 0.0012,
+ "per_ctx_token_s": 7.071067811865473e-08,
+ "per_prefill_token_s": 0.00015136135474566863,
+ "attn_s": 3.2e-07,
+ "encoder_per_image_token_s": 0.000445,
+ "load_per_image_token_s": 4.960628287400624e-07,
+ "ttft_overhead_s": 0.14270485380032652,
+ "separate_encoder_per_image_token_s": 0.00072
+}

@@ -65,6 +65,8 @@ def main() -> None:
     ap.add_argument("--loads", type=float, nargs="+", default=[0.3, 0.6, 0.9, 1.2, 1.5, 1.8, 2.1, 2.4])
     ap.add_argument("--budget", type=int, default=2048)
     ap.add_argument("--encoder", default="colocated", choices=["colocated", "separate"])
+    ap.add_argument("--offload-min", type=int, default=0,
+                    help="separate encoder: only images with at least this many tokens go to it")
     ap.add_argument("--cost", default="calibration/results/step_cost_t4.json")
     ap.add_argument("--slo-ttft", type=float, default=2.0)
     ap.add_argument("--slo-tpot", type=float, default=0.1)
@@ -73,7 +75,7 @@ def main() -> None:
     ap.add_argument("--out", default=None)
     a = ap.parse_args()
     cost = StepCost(**json.loads(Path(a.cost).read_text()))
-    cfg = EngineConfig(max_num_batched_tokens=a.budget, encoder=a.encoder)
+    cfg = EngineConfig(max_num_batched_tokens=a.budget, encoder=a.encoder, offload_min_tokens=a.offload_min)
     recs = []
     for c in a.cells:
         _, rows = load_jsonl(Path(c) / "requests.jsonl")
