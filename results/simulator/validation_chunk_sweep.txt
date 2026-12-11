@@ -1,0 +1,128 @@
+/visionarena/cache-full/load-1.2/seed-0/round_robin/requests.jsonl
+   ttft_p50       real    0.698  sim    0.741  err   +6.3%
+   ttft_p90       real    1.694  sim    1.420  err  -16.1%
+   ttft_p99       real    2.881  sim    2.919  err   +1.3%
+   itl_p50        real    0.021  sim    0.024  err  +11.7%
+   itl_p99        real    0.447  sim    0.377  err  -15.7%
+   stalls_per_1k  real   29.055  sim   31.318  err   +7.8%
+   stall_median   real    0.278  sim    0.279  err   +0.7%
+/visionarena/cache-full/load-1.2/seed-0/session_affinity/requests.jsonl
+   ttft_p50       real    0.538  sim    0.614  err  +14.1%
+   ttft_p90       real    1.483  sim    1.289  err  -13.0%
+   ttft_p99       real    2.067  sim    1.682  err  -18.6%
+   itl_p50        real    0.021  sim    0.024  err  +11.8%
+   itl_p99        real    0.357  sim    0.349  err   -2.4%
+   stalls_per_1k  real   23.347  sim   24.736  err   +6.0%
+   stall_median   real    0.295  sim    0.286  err   -3.2%
+/visionarena/cache-full/load-1.2/seed-1/round_robin/requests.jsonl
+   ttft_p50       real    0.708  sim    0.763  err   +7.7%
+   ttft_p90       real    1.656  sim    1.408  err  -15.0%
+   ttft_p99       real    2.614  sim    2.284  err  -12.6%
+   itl_p50        real    0.021  sim    0.025  err  +16.1%
+   itl_p99        real    0.425  sim    0.392  err   -7.8%
+   stalls_per_1k  real   27.738  sim   32.610  err  +17.6%
+   stall_median   real    0.323  sim    0.279  err  -13.6%
+/visionarena/cache-full/load-1.2/seed-1/session_affinity/requests.jsonl
+   ttft_p50       real    0.618  sim    0.708  err  +14.6%
+   ttft_p90       real    1.389  sim    1.209  err  -13.0%
+   ttft_p99       real    1.943  sim    1.692  err  -12.9%
+   itl_p50        real    0.021  sim    0.025  err  +18.6%
+   itl_p99        real    0.363  sim    0.354  err   -2.5%
+   stalls_per_1k  real   22.953  sim   26.707  err  +16.4%
+   stall_median   real    0.328  sim    0.296  err   -9.7%
+/visionarena/cache-full/load-1.2/seed-0/round_robin/requests.jsonl
+   ttft_p50       real    0.674  sim    0.722  err   +7.1%
+   ttft_p90       real    1.680  sim    1.379  err  -17.9%
+   ttft_p99       real    2.963  sim    2.569  err  -13.3%
+   itl_p50        real    0.021  sim    0.024  err  +11.4%
+   itl_p99        real    0.478  sim    0.381  err  -20.3%
+   stalls_per_1k  real   30.884  sim   34.926  err  +13.1%
+   stall_median   real    0.305  sim    0.342  err  +12.1%
+/visionarena/cache-full/load-1.2/seed-0/session_affinity/requests.jsonl
+   ttft_p50       real    0.538  sim    0.603  err  +12.2%
+   ttft_p90       real    1.459  sim    1.240  err  -15.0%
+   ttft_p99       real    1.977  sim    1.716  err  -13.2%
+   itl_p50        real    0.021  sim    0.024  err  +12.2%
+   itl_p99        real    0.373  sim    0.352  err   -5.5%
+   stalls_per_1k  real   26.445  sim   29.322  err  +10.9%
+   stall_median   real    0.300  sim    0.342  err  +14.0%
+/visionarena/cache-full/load-1.2/seed-1/round_robin/requests.jsonl
+   ttft_p50       real    0.657  sim    0.731  err  +11.2%
+   ttft_p90       real    1.817  sim    1.438  err  -20.9%
+   ttft_p99       real    3.141  sim    2.320  err  -26.1%
+   itl_p50        real    0.021  sim    0.025  err  +17.9%
+   itl_p99        real    0.476  sim    0.385  err  -19.1%
+   stalls_per_1k  real   31.687  sim   37.479  err  +18.3%
+   stall_median   real    0.299  sim    0.341  err  +14.1%
+/visionarena/cache-full/load-1.2/seed-1/session_affinity/requests.jsonl
+   ttft_p50       real    0.585  sim    0.661  err  +12.8%
+   ttft_p90       real    1.307  sim    1.159  err  -11.4%
+   ttft_p99       real    2.057  sim    1.711  err  -16.8%
+   itl_p50        real    0.021  sim    0.025  err  +18.4%
+   itl_p99        real    0.369  sim    0.352  err   -4.6%
+   stalls_per_1k  real   26.750  sim   32.088  err  +20.0%
+   stall_median   real    0.297  sim    0.340  err  +14.2%
+/visionarena/cache-full/load-1.2/seed-0/round_robin/requests.jsonl
+   ttft_p50       real    0.665  sim    0.705  err   +6.0%
+   ttft_p90       real    1.546  sim    1.315  err  -14.9%
+   ttft_p99       real    2.786  sim    2.498  err  -10.4%
+   itl_p50        real    0.021  sim    0.024  err  +11.8%
+   itl_p99        real    0.500  sim    0.431  err  -13.9%
+   stalls_per_1k  real   28.858  sim   31.515  err   +9.2%
+   stall_median   real    0.376  sim    0.359  err   -4.5%
+/visionarena/cache-full/load-1.2/seed-0/session_affinity/requests.jsonl
+   ttft_p50       real    0.550  sim    0.605  err   +9.9%
+   ttft_p90       real    1.361  sim    1.226  err   -9.9%
+   ttft_p99       real    1.768  sim    1.572  err  -11.1%
+   itl_p50        real    0.021  sim    0.024  err  +12.3%
+   itl_p99        real    0.416  sim    0.415  err   -0.2%
+   stalls_per_1k  real   24.625  sim   27.221  err  +10.5%
+   stall_median   real    0.366  sim    0.357  err   -2.6%
+/visionarena/cache-full/load-1.2/seed-1/round_robin/requests.jsonl
+   ttft_p50       real    0.658  sim    0.726  err  +10.4%
+   ttft_p90       real    1.641  sim    1.346  err  -18.0%
+   ttft_p99       real    2.791  sim    2.210  err  -20.8%
+   itl_p50        real    0.021  sim    0.025  err  +16.6%
+   itl_p99        real    0.490  sim    0.437  err  -10.8%
+   stalls_per_1k  real   30.281  sim   35.096  err  +15.9%
+   stall_median   real    0.350  sim    0.345  err   -1.3%
+/visionarena/cache-full/load-1.2/seed-1/session_affinity/requests.jsonl
+   ttft_p50       real    0.596  sim    0.660  err  +10.7%
+   ttft_p90       real    1.303  sim    1.133  err  -13.1%
+   ttft_p99       real    1.885  sim    1.517  err  -19.5%
+   itl_p50        real    0.021  sim    0.025  err  +18.8%
+   itl_p99        real    0.417  sim    0.385  err   -7.6%
+   stalls_per_1k  real   25.896  sim   30.332  err  +17.1%
+   stall_median   real    0.338  sim    0.341  err   +0.9%
+/visionarena/cache-full/load-1.2/seed-0/round_robin/requests.jsonl
+   ttft_p50       real    0.667  sim    0.720  err   +7.8%
+   ttft_p90       real    1.538  sim    1.333  err  -13.3%
+   ttft_p99       real    2.630  sim    2.304  err  -12.4%
+   itl_p50        real    0.021  sim    0.024  err  +11.9%
+   itl_p99        real    0.508  sim    0.454  err  -10.6%
+   stalls_per_1k  real   30.531  sim   33.023  err   +8.2%
+   stall_median   real    0.379  sim    0.364  err   -3.9%
+/visionarena/cache-full/load-1.2/seed-0/session_affinity/requests.jsonl
+   ttft_p50       real    0.521  sim    0.602  err  +15.7%
+   ttft_p90       real    1.353  sim    1.218  err  -10.0%
+   ttft_p99       real    2.014  sim    1.674  err  -16.9%
+   itl_p50        real    0.021  sim    0.024  err  +11.4%
+   itl_p99        real    0.431  sim    0.401  err   -7.0%
+   stalls_per_1k  real   24.874  sim   27.460  err  +10.4%
+   stall_median   real    0.362  sim    0.356  err   -1.8%
+/visionarena/cache-full/load-1.2/seed-1/round_robin/requests.jsonl
+   ttft_p50       real    0.660  sim    0.724  err   +9.7%
+   ttft_p90       real    1.608  sim    1.348  err  -16.2%
+   ttft_p99       real    2.790  sim    2.474  err  -11.3%
+   itl_p50        real    0.022  sim    0.025  err  +16.0%
+   itl_p99        real    0.495  sim    0.431  err  -12.8%
+   stalls_per_1k  real   32.361  sim   36.852  err  +13.9%
+   stall_median   real    0.342  sim    0.345  err   +0.7%
+/visionarena/cache-full/load-1.2/seed-1/session_affinity/requests.jsonl
+   ttft_p50       real    0.596  sim    0.665  err  +11.5%
+   ttft_p90       real    1.294  sim    1.142  err  -11.7%
+   ttft_p99       real    1.800  sim    1.687  err   -6.3%
+   itl_p50        real    0.021  sim    0.025  err  +17.8%
+   itl_p99        real    0.418  sim    0.388  err   -7.2%
+   stalls_per_1k  real   26.599  sim   30.199  err  +13.5%
+   stall_median   real    0.338  sim    0.341  err   +0.9%

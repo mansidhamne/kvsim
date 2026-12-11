@@ -1,0 +1,137 @@
+{
+ "gpu": {
+  "name": "Tesla T4",
+  "peak_tflops": 65.0,
+  "peak_gbps": 320.0,
+  "eff_flops": 0.35,
+  "eff_bw": 0.75
+ },
+ "ridge": 203.125,
+ "llm": {
+  "name": "Qwen2-VL-2B (LLM)",
+  "layers": 28,
+  "hidden": 1536,
+  "heads": 12,
+  "kv_heads": 2,
+  "head_dim": 128,
+  "intermediate": 8960,
+  "vocab": 151936,
+  "tied": true,
+  "bytes_per": 2
+ },
+ "params": 1543569408,
+ "cases": {
+  "decode B=1 ctx=1500": {
+   "flops": 3345186816,
+   "bytes": 3130146816,
+   "intensity": 1.0686996529686101,
+   "bound": "memory",
+   "t_peak_s": 0.0097817088,
+   "t_realistic_s": 0.0130422784
+  },
+  "decode B=8 ctx=1500": {
+   "flops": 26761494528,
+   "bytes": 3431202816,
+   "intensity": 7.799449919779968,
+   "bound": "memory",
+   "t_peak_s": 0.0107225088,
+   "t_realistic_s": 0.0142966784
+  },
+  "decode B=32 ctx=1500": {
+   "flops": 107045978112,
+   "bytes": 4463394816,
+   "intensity": 23.983085190732094,
+   "bound": "memory",
+   "t_peak_s": 0.0139481088,
+   "t_realistic_s": 0.0185974784
+  },
+  "decode B=128 ctx=1500": {
+   "flops": 428183912448,
+   "bytes": 8592162816,
+   "intensity": 49.83424099583543,
+   "bound": "memory",
+   "t_peak_s": 0.0268505088,
+   "t_realistic_s": 0.0358006784
+  },
+  "prefill 64 tokens": {
+   "flops": 197929205760.0,
+   "bytes": 3088973824,
+   "intensity": 64.0760385284508,
+   "bound": "memory",
+   "t_peak_s": 0.0096530432,
+   "t_realistic_s": 0.012870724266666666
+  },
+  "prefill 512 tokens": {
+   "flops": 1603163652096.0,
+   "bytes": 3101818880,
+   "intensity": 516.8463131206423,
+   "bound": "compute",
+   "t_peak_s": 0.02466405618609231,
+   "t_realistic_s": 0.07046873196026374
+  },
+  "prefill 2048 tokens": {
+   "flops": 6683237548032.0,
+   "bytes": 3145859072,
+   "intensity": 2124.455481021624,
+   "bound": "compute",
+   "t_peak_s": 0.1028190392004923,
+   "t_realistic_s": 0.29376868342997803
+  },
+  "encoder image 256 tokens": {
+   "flops": 1460288880640,
+   "bytes": 1593835520,
+   "intensity": 916.2105263157895,
+   "bound": "compute",
+   "t_peak_s": 0.022465982779076923,
+   "t_realistic_s": 0.06418852222593406
+  },
+  "encoder image 756 tokens": {
+   "flops": 5303319920640,
+   "bytes": 2249195520,
+   "intensity": 2357.874125874126,
+   "bound": "compute",
+   "t_peak_s": 0.08158953724061538,
+   "t_realistic_s": 0.2331129635446154
+  },
+  "encoder image 1600 tokens": {
+   "flops": 14763950080000,
+   "bytes": 3355443200,
+   "intensity": 4400.0,
+   "bound": "compute",
+   "t_peak_s": 0.22713769353846153,
+   "t_realistic_s": 0.6489648386813187
+  }
+ },
+ "fit_vs_roofline": [
+  [
+   "decode step floor (read weights)",
+   0.016,
+   0.0128630784,
+   "memory-bound"
+  ],
+  [
+   "per context token in decode (read KV)",
+   7.071067811865473e-08,
+   1.1946666666666668e-07,
+   "memory-bound"
+  ],
+  [
+   "per prefill token",
+   0.00015136135474566863,
+   0.00013569840949450548,
+   "compute-bound"
+  ],
+  [
+   "encoder per image token (600-token image)",
+   0.000445,
+   0.00029037489230769234,
+   "compute-bound"
+  ],
+  [
+   "per extra sequence in decode",
+   0.0012,
+   0.00013569840949450548,
+   "fit >> roofline: per-sequence overhead (sampling, scheduling, eager launches)"
+  ]
+ ]
+}

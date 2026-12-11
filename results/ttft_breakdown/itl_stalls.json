@@ -1,0 +1,58 @@
+{
+ "colocated2": {
+  "tokens": 298658,
+  "stalls": 8651,
+  "stalls_per_1k_tokens": 28.96624232399601,
+  "stall_share": {
+   "image": 0.9939891342041383,
+   "text": 0.00601086579586175
+  },
+  "stall_median_s": {
+   "image": 0.35893,
+   "text": 0.24901
+  },
+  "control_share": {
+   "none": 0.8940742801502295,
+   "image": 0.08554736402837669,
+   "text": 0.020378355821393798
+  },
+  "image_stall_median_s_by_image_tokens": {
+   "800-1600": 0.5238,
+   "400-800": 0.27021,
+   "<400": 0.18798
+  },
+  "image_stall_n_by_image_tokens": {
+   "800-1600": 4658,
+   "400-800": 3420,
+   "<400": 521
+  }
+ },
+ "split": {
+  "tokens": 279611,
+  "stalls": 6049,
+  "stalls_per_1k_tokens": 21.63362671711771,
+  "stall_share": {
+   "image": 0.9945445528186477,
+   "text": 0.0054554471813522895
+  },
+  "stall_median_s": {
+   "image": 0.322265,
+   "text": 0.41156
+  },
+  "control_share": {
+   "image": 0.4881938530618565,
+   "none": 0.4950065804753426,
+   "text": 0.01679956646280096
+  },
+  "image_stall_median_s_by_image_tokens": {
+   "800-1600": 0.35574,
+   "400-800": 0.204785,
+   "<400": 0.5444
+  },
+  "image_stall_n_by_image_tokens": {
+   "800-1600": 4787,
+   "400-800": 1206,
+   "<400": 23
+  }
+ }
+}

@@ -1,0 +1,282 @@
+{
+ "slo_ttft_s": 2.0,
+ "slo_tpot_s": 0.1,
+ "target": 0.9,
+ "curves": [
+  {
+   "setting": "colocated2 \u00b7 round-robin",
+   "loads": [
+    0.6,
+    1.2,
+    1.5
+   ],
+   "attain_mean": [
+    0.9975609756097561,
+    0.9359676577986438,
+    0.8423681533922116
+   ],
+   "n": [
+    423,
+    912,
+    1096
+   ],
+   "seeds": [
+    0,
+    1
+   ],
+   "goodput": 1.3152815648760168,
+   "bound": "exact",
+   "goodput_per_seed": [
+    1.4748590163934425,
+    1.2567798913043478
+   ],
+   "source": [
+    "raw"
+   ]
+  },
+  {
+   "setting": "colocated2 \u00b7 session-affinity",
+   "loads": [
+    0.6,
+    1.2,
+    1.5
+   ],
+   "attain_mean": [
+    1.0,
+    0.981495971715064,
+    0.8786047807507813
+   ],
+   "n": [
+    423,
+    912,
+    1096
+   ],
+   "seeds": [
+    0,
+    1
+   ],
+   "goodput": 1.437617927107154,
+   "bound": "exact",
+   "goodput_per_seed": [
+    1.5,
+    1.3240002152389152
+   ],
+   "source": [
+    "raw"
+   ]
+  },
+  {
+   "setting": "epd_fast \u00b7 round-robin",
+   "loads": [
+    0.6,
+    1.2,
+    1.5
+   ],
+   "attain_mean": [
+    0.9650110940433521,
+    0.8862114537444934,
+    0.7985422493431646
+   ],
+   "n": [
+    406,
+    879,
+    1134
+   ],
+   "seeds": [
+    0,
+    1
+   ],
+   "goodput": 1.0950105898716418,
+   "bound": "exact",
+   "goodput_per_seed": [
+    1.2560043668122272,
+    0.9619703766398644
+   ],
+   "source": [
+    "raw"
+   ]
+  }
+ ],
+ "cells": [
+  {
+   "setting": "colocated2 \u00b7 round-robin",
+   "load": 0.6,
+   "seed": 0,
+   "source": "raw",
+   "n": 205,
+   "attain": 0.9951219512195122,
+   "attain_ttft": 0.9951219512195122,
+   "attain_tpot": 1.0
+  },
+  {
+   "setting": "colocated2 \u00b7 session-affinity",
+   "load": 0.6,
+   "seed": 0,
+   "source": "raw",
+   "n": 205,
+   "attain": 1.0,
+   "attain_ttft": 1.0,
+   "attain_tpot": 1.0
+  },
+  {
+   "setting": "colocated2 \u00b7 round-robin",
+   "load": 0.6,
+   "seed": 1,
+   "source": "raw",
+   "n": 218,
+   "attain": 1.0,
+   "attain_ttft": 1.0,
+   "attain_tpot": 1.0
+  },
+  {
+   "setting": "colocated2 \u00b7 session-affinity",
+   "load": 0.6,
+   "seed": 1,
+   "source": "raw",
+   "n": 218,
+   "attain": 1.0,
+   "attain_ttft": 1.0,
+   "attain_tpot": 1.0
+  },
+  {
+   "setting": "colocated2 \u00b7 round-robin",
+   "load": 1.2,
+   "seed": 0,
+   "source": "raw",
+   "n": 426,
+   "attain": 0.9460093896713615,
+   "attain_ttft": 0.9483568075117371,
+   "attain_tpot": 0.9976525821596244
+  },
+  {
+   "setting": "colocated2 \u00b7 session-affinity",
+   "load": 1.2,
+   "seed": 0,
+   "source": "raw",
+   "n": 426,
+   "attain": 0.9835680751173709,
+   "attain_ttft": 0.9882629107981221,
+   "attain_tpot": 0.9953051643192489
+  },
+  {
+   "setting": "colocated2 \u00b7 round-robin",
+   "load": 1.2,
+   "seed": 1,
+   "source": "raw",
+   "n": 486,
+   "attain": 0.9259259259259259,
+   "attain_ttft": 0.9320987654320988,
+   "attain_tpot": 0.9917695473251029
+  },
+  {
+   "setting": "colocated2 \u00b7 session-affinity",
+   "load": 1.2,
+   "seed": 1,
+   "source": "raw",
+   "n": 486,
+   "attain": 0.9794238683127572,
+   "attain_ttft": 0.9835390946502057,
+   "attain_tpot": 0.9958847736625515
+  },
+  {
+   "setting": "colocated2 \u00b7 round-robin",
+   "load": 1.5,
+   "seed": 0,
+   "source": "raw",
+   "n": 499,
+   "attain": 0.8957915831663327,
+   "attain_ttft": 0.9158316633266533,
+   "attain_tpot": 0.9759519038076152
+  },
+  {
+   "setting": "colocated2 \u00b7 session-affinity",
+   "load": 1.5,
+   "seed": 0,
+   "source": "raw",
+   "n": 499,
+   "attain": 0.969939879759519,
+   "attain_ttft": 0.9819639278557114,
+   "attain_tpot": 0.9879759519038076
+  },
+  {
+   "setting": "colocated2 \u00b7 round-robin",
+   "load": 1.5,
+   "seed": 1,
+   "source": "raw",
+   "n": 597,
+   "attain": 0.7889447236180904,
+   "attain_ttft": 0.8291457286432161,
+   "attain_tpot": 0.897822445561139
+  },
+  {
+   "setting": "colocated2 \u00b7 session-affinity",
+   "load": 1.5,
+   "seed": 1,
+   "source": "raw",
+   "n": 597,
+   "attain": 0.7872696817420436,
+   "attain_ttft": 0.864321608040201,
+   "attain_tpot": 0.88107202680067
+  },
+  {
+   "setting": "epd_fast \u00b7 round-robin",
+   "load": 0.6,
+   "seed": 0,
+   "source": "raw",
+   "n": 189,
+   "attain": 0.9576719576719577,
+   "attain_ttft": 0.9629629629629629,
+   "attain_tpot": 0.9947089947089947
+  },
+  {
+   "setting": "epd_fast \u00b7 round-robin",
+   "load": 0.6,
+   "seed": 1,
+   "source": "raw",
+   "n": 217,
+   "attain": 0.9723502304147466,
+   "attain_ttft": 0.9723502304147466,
+   "attain_tpot": 1.0
+  },
+  {
+   "setting": "epd_fast \u00b7 round-robin",
+   "load": 1.2,
+   "seed": 0,
+   "source": "raw",
+   "n": 425,
+   "attain": 0.92,
+   "attain_ttft": 0.92,
+   "attain_tpot": 1.0
+  },
+  {
+   "setting": "epd_fast \u00b7 round-robin",
+   "load": 1.2,
+   "seed": 1,
+   "source": "raw",
+   "n": 454,
+   "attain": 0.8524229074889867,
+   "attain_ttft": 0.8612334801762115,
+   "attain_tpot": 0.9911894273127754
+  },
+  {
+   "setting": "epd_fast \u00b7 round-robin",
+   "load": 1.5,
+   "seed": 0,
+   "source": "raw",
+   "n": 513,
+   "attain": 0.8128654970760234,
+   "attain_ttft": 0.8187134502923976,
+   "attain_tpot": 0.9844054580896686
+  },
+  {
+   "setting": "epd_fast \u00b7 round-robin",
+   "load": 1.5,
+   "seed": 1,
+   "source": "raw",
+   "n": 621,
+   "attain": 0.784219001610306,
+   "attain_ttft": 0.8051529790660226,
+   "attain_tpot": 0.9436392914653784
+  }
+ ]
+}

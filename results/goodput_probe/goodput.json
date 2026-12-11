@@ -1,0 +1,81 @@
+{
+ "slo_ttft_s": 2.0,
+ "slo_tpot_s": 0.1,
+ "target": 0.9,
+ "curves": [
+  {
+   "setting": "probe \u00b7 round-robin",
+   "loads": [
+    0.3,
+    0.6,
+    1.2,
+    2.4
+   ],
+   "attain_mean": [
+    1.0,
+    0.9777777777777777,
+    0.9440559440559441,
+    0.18770226537216828
+   ],
+   "n": [
+    53,
+    90,
+    143,
+    309
+   ],
+   "seeds": [
+    0
+   ],
+   "goodput": 1.2698973699171179,
+   "bound": "exact",
+   "goodput_per_seed": [
+    1.2698973699171179
+   ],
+   "source": [
+    "raw"
+   ]
+  }
+ ],
+ "cells": [
+  {
+   "setting": "probe \u00b7 round-robin",
+   "load": 0.3,
+   "seed": 0,
+   "source": "raw",
+   "n": 53,
+   "attain": 1.0,
+   "attain_ttft": 1.0,
+   "attain_tpot": 1.0
+  },
+  {
+   "setting": "probe \u00b7 round-robin",
+   "load": 0.6,
+   "seed": 0,
+   "source": "raw",
+   "n": 90,
+   "attain": 0.9777777777777777,
+   "attain_ttft": 0.9777777777777777,
+   "attain_tpot": 1.0
+  },
+  {
+   "setting": "probe \u00b7 round-robin",
+   "load": 1.2,
+   "seed": 0,
+   "source": "raw",
+   "n": 143,
+   "attain": 0.9440559440559441,
+   "attain_ttft": 0.951048951048951,
+   "attain_tpot": 0.986013986013986
+  },
+  {
+   "setting": "probe \u00b7 round-robin",
+   "load": 2.4,
+   "seed": 0,
+   "source": "raw",
+   "n": 309,
+   "attain": 0.18770226537216828,
+   "attain_ttft": 0.5825242718446602,
+   "attain_tpot": 0.23624595469255663
+  }
+ ]
+}

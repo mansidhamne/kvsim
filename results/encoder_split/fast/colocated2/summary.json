@@ -1,0 +1,381 @@
+{
+  "aggregate": [
+    {
+      "workload": "visionarena",
+      "cache": "full",
+      "load": 0.6,
+      "policy": "round_robin",
+      "seeds": 2,
+      "hit_rate": {
+        "median": 0.22651662010306284,
+        "min": 0.1836914656972345,
+        "max": 0.2693417745088912
+      },
+      "ttft_p50_s": {
+        "median": 0.545476799250082,
+        "min": 0.5284010400000625,
+        "max": 0.5625525585001014
+      },
+      "ttft_p90_s": {
+        "median": 1.2409861697003182,
+        "min": 1.2039422422003554,
+        "max": 1.2780300972002807
+      },
+      "ttft_p99_s": {
+        "median": 1.7625529111350078,
+        "min": 1.7585750958801512,
+        "max": 1.7665307263898646
+      },
+      "itl_p99_s": {
+        "median": 0.07677260000000012,
+        "min": 0.03705400000000023,
+        "max": 0.11649120000000002
+      },
+      "goodput_frac": {
+        "median": 0.9975609756097561,
+        "min": 0.9951219512195122,
+        "max": 1.0
+      },
+      "recomputed_tokens_per_req": {
+        "median": 635.357451331394,
+        "min": 612.5268292682927,
+        "max": 658.1880733944954
+      },
+      "share_of_ceiling": 0.9159369121078005
+    },
+    {
+      "workload": "visionarena",
+      "cache": "full",
+      "load": 0.6,
+      "policy": "session_affinity",
+      "seeds": 2,
+      "hit_rate": {
+        "median": 0.3052063134092171,
+        "min": 0.26370375427397835,
+        "max": 0.3467088725444558
+      },
+      "ttft_p50_s": {
+        "median": 0.4589233500003047,
+        "min": 0.41600737200042204,
+        "max": 0.5018393280001874
+      },
+      "ttft_p90_s": {
+        "median": 1.1410525393500395,
+        "min": 1.1320027930003562,
+        "max": 1.1501022856997225
+      },
+      "ttft_p99_s": {
+        "median": 1.699893241925247,
+        "min": 1.678338465610304,
+        "max": 1.7214480182401901
+      },
+      "itl_p99_s": {
+        "median": 0.07241225000000137,
+        "min": 0.04631850000000261,
+        "max": 0.09850600000000014
+      },
+      "goodput_frac": {
+        "median": 1.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "recomputed_tokens_per_req": {
+        "median": 570.6713023047662,
+        "min": 547.6682926829268,
+        "max": 593.6743119266055
+      },
+      "share_of_ceiling": 1.239173460921468
+    },
+    {
+      "workload": "visionarena",
+      "cache": "full",
+      "load": 1.2,
+      "policy": "round_robin",
+      "seeds": 2,
+      "hit_rate": {
+        "median": 0.20022378131131463,
+        "min": 0.18176508860279614,
+        "max": 0.21868247401983315
+      },
+      "ttft_p50_s": {
+        "median": 0.680467016250077,
+        "min": 0.6655893100000867,
+        "max": 0.6953447225000673
+      },
+      "ttft_p90_s": {
+        "median": 1.6851292010001089,
+        "min": 1.6262791505005225,
+        "max": 1.7439792514996952
+      },
+      "ttft_p99_s": {
+        "median": 3.0489520080001964,
+        "min": 2.84745984375013,
+        "max": 3.250444172250263
+      },
+      "itl_p99_s": {
+        "median": 0.511200299999997,
+        "min": 0.507972999999994,
+        "max": 0.5144276000000001
+      },
+      "goodput_frac": {
+        "median": 0.9359676577986438,
+        "min": 0.9259259259259259,
+        "max": 0.9460093896713615
+      },
+      "recomputed_tokens_per_req": {
+        "median": 675.7883846287602,
+        "min": 657.2716049382716,
+        "max": 694.3051643192488
+      },
+      "share_of_ceiling": 0.7951697002683751
+    },
+    {
+      "workload": "visionarena",
+      "cache": "full",
+      "load": 1.2,
+      "policy": "session_affinity",
+      "seeds": 2,
+      "hit_rate": {
+        "median": 0.321916993003249,
+        "min": 0.2919724482764804,
+        "max": 0.3518615377300176
+      },
+      "ttft_p50_s": {
+        "median": 0.5790932127495125,
+        "min": 0.5524747155000114,
+        "max": 0.6057117099990137
+      },
+      "ttft_p90_s": {
+        "median": 1.3843606964992432,
+        "min": 1.318056729998716,
+        "max": 1.4506646629997704
+      },
+      "ttft_p99_s": {
+        "median": 2.097613866825054,
+        "min": 2.019628909499943,
+        "max": 2.175598824150165
+      },
+      "itl_p99_s": {
+        "median": 0.43155179999999993,
+        "min": 0.4241256,
+        "max": 0.4389779999999999
+      },
+      "goodput_frac": {
+        "median": 0.981495971715064,
+        "min": 0.9794238683127572,
+        "max": 0.9835680751173709
+      },
+      "recomputed_tokens_per_req": {
+        "median": 572.3502724163914,
+        "min": 568.7427983539095,
+        "max": 575.9577464788732
+      },
+      "share_of_ceiling": 1.2783678357891133
+    },
+    {
+      "workload": "visionarena",
+      "cache": "full",
+      "load": 1.5,
+      "policy": "round_robin",
+      "seeds": 2,
+      "hit_rate": {
+        "median": 0.18665873653978937,
+        "min": 0.17213540695433807,
+        "max": 0.2011820661252407
+      },
+      "ttft_p50_s": {
+        "median": 0.8031495400000495,
+        "min": 0.7301232589998108,
+        "max": 0.8761758210002881
+      },
+      "ttft_p90_s": {
+        "median": 2.3601512753999483,
+        "min": 1.8687212996002927,
+        "max": 2.851581251199604
+      },
+      "ttft_p99_s": {
+        "median": 6.035829817199967,
+        "min": 4.1005043030398785,
+        "max": 7.971155331360055
+      },
+      "itl_p99_s": {
+        "median": 0.65913175,
+        "min": 0.57715,
+        "max": 0.7411135000000001
+      },
+      "goodput_frac": {
+        "median": 0.8423681533922116,
+        "min": 0.7889447236180904,
+        "max": 0.8957915831663327
+      },
+      "recomputed_tokens_per_req": {
+        "median": 664.0498585109918,
+        "min": 660.8391959798995,
+        "max": 667.2605210420842
+      },
+      "share_of_ceiling": 0.7644484509517044
+    },
+    {
+      "workload": "visionarena",
+      "cache": "full",
+      "load": 1.5,
+      "policy": "session_affinity",
+      "seeds": 2,
+      "hit_rate": {
+        "median": 0.27606167284289074,
+        "min": 0.2639874092804344,
+        "max": 0.28813593640534707
+      },
+      "ttft_p50_s": {
+        "median": 0.7261135529988678,
+        "min": 0.6218643859992881,
+        "max": 0.8303627199984476
+      },
+      "ttft_p90_s": {
+        "median": 1.8221176403001662,
+        "min": 1.461811577199842,
+        "max": 2.1824237034004907
+      },
+      "ttft_p99_s": {
+        "median": 4.844765846790397,
+        "min": 2.107092427619645,
+        "max": 7.582439265961147
+      },
+      "itl_p99_s": {
+        "median": 0.5990808000000001,
+        "min": 0.507048,
+        "max": 0.6911136
+      },
+      "goodput_frac": {
+        "median": 0.8786047807507813,
+        "min": 0.7872696817420436,
+        "max": 0.969939879759519
+      },
+      "recomputed_tokens_per_req": {
+        "median": 591.0688227376025,
+        "min": 588.9011725293133,
+        "max": 593.2364729458918
+      },
+      "share_of_ceiling": 1.133356172911351
+    }
+  ],
+  "paired": [
+    {
+      "workload": "visionarena",
+      "cache": "full",
+      "load": 0.6,
+      "a": "session_affinity",
+      "b": "round_robin",
+      "metric": "ttft_p99_s",
+      "seeds": 2,
+      "median": -0.035518005998464774,
+      "min": -0.04992398912856333,
+      "max": -0.02111202286836622,
+      "same_sign_all_seeds": true
+    },
+    {
+      "workload": "visionarena",
+      "cache": "full",
+      "load": 1.2,
+      "a": "session_affinity",
+      "b": "round_robin",
+      "metric": "ttft_p99_s",
+      "seeds": 2,
+      "median": -0.3107012831192758,
+      "min": -0.33067645255263345,
+      "max": -0.29072611368591816,
+      "same_sign_all_seeds": true
+    },
+    {
+      "workload": "visionarena",
+      "cache": "full",
+      "load": 1.5,
+      "a": "session_affinity",
+      "b": "round_robin",
+      "metric": "ttft_p99_s",
+      "seeds": 2,
+      "median": -0.26745177935086445,
+      "min": -0.48613822303330645,
+      "max": -0.04876533566842245,
+      "same_sign_all_seeds": true
+    },
+    {
+      "workload": "visionarena",
+      "cache": "full",
+      "load": 0.6,
+      "a": "session_affinity",
+      "b": "round_robin",
+      "metric": "goodput_frac",
+      "seeds": 2,
+      "median": 0.002450980392156854,
+      "min": 0.0,
+      "max": 0.004901960784313708,
+      "same_sign_all_seeds": false
+    },
+    {
+      "workload": "visionarena",
+      "cache": "full",
+      "load": 1.2,
+      "a": "session_affinity",
+      "b": "round_robin",
+      "metric": "goodput_frac",
+      "seeds": 2,
+      "median": 0.04874000551419899,
+      "min": 0.03970223325062028,
+      "max": 0.057777777777777706,
+      "same_sign_all_seeds": true
+    },
+    {
+      "workload": "visionarena",
+      "cache": "full",
+      "load": 1.5,
+      "a": "session_affinity",
+      "b": "round_robin",
+      "metric": "goodput_frac",
+      "seeds": 2,
+      "median": 0.04032545348323574,
+      "min": -0.002123142250530674,
+      "max": 0.08277404921700215,
+      "same_sign_all_seeds": false
+    },
+    {
+      "workload": "visionarena",
+      "cache": "full",
+      "load": 0.6,
+      "a": "session_affinity",
+      "b": "round_robin",
+      "metric": "hit_rate",
+      "seeds": 2,
+      "median": 0.3614124281398283,
+      "min": 0.2872450743173176,
+      "max": 0.43557978196233904,
+      "same_sign_all_seeds": true
+    },
+    {
+      "workload": "visionarena",
+      "cache": "full",
+      "load": 1.2,
+      "a": "session_affinity",
+      "b": "round_robin",
+      "metric": "hit_rate",
+      "seeds": 2,
+      "median": 0.6076620509666202,
+      "min": 0.6063175306151112,
+      "max": 0.6090065713181292,
+      "same_sign_all_seeds": true
+    },
+    {
+      "workload": "visionarena",
+      "cache": "full",
+      "load": 1.5,
+      "a": "session_affinity",
+      "b": "round_robin",
+      "metric": "hit_rate",
+      "seeds": 2,
+      "median": 0.48290900464349307,
+      "min": 0.4322148189191748,
+      "max": 0.5336031903678113,
+      "same_sign_all_seeds": true
+    }
+  ]
+}

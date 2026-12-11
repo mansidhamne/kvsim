@@ -1,0 +1,121 @@
+{
+  "aggregate": [
+    {
+      "workload": "visionarena",
+      "cache": "full",
+      "load": 1.2,
+      "policy": "round_robin",
+      "seeds": 2,
+      "hit_rate": {
+        "median": 0.21074834449269153,
+        "min": 0.18041214667196045,
+        "max": 0.24108454231342258
+      },
+      "ttft_p50_s": {
+        "median": 0.6613434227500647,
+        "min": 0.6575529870001446,
+        "max": 0.6651338584999849
+      },
+      "ttft_p99_s": {
+        "median": 2.788858849400003,
+        "min": 2.786416906499994,
+        "max": 2.7913007923000115
+      },
+      "itl_p99_s": {
+        "median": 0.49517935000000013,
+        "min": 0.49017,
+        "max": 0.5001887000000003
+      },
+      "goodput_frac": {
+        "median": 0.9518199733379702,
+        "min": 0.934156378600823,
+        "max": 0.9694835680751174
+      },
+      "recomputed_tokens_per_req": {
+        "median": 666.3772242508549,
+        "min": 658.3600823045267,
+        "max": 674.3943661971831
+      },
+      "share_of_ceiling": 0.8330899222330619
+    },
+    {
+      "workload": "visionarena",
+      "cache": "full",
+      "load": 1.2,
+      "policy": "session_affinity",
+      "seeds": 2,
+      "hit_rate": {
+        "median": 0.3242710387868003,
+        "min": 0.2954971016386052,
+        "max": 0.35304497593499545
+      },
+      "ttft_p50_s": {
+        "median": 0.573031115750041,
+        "min": 0.5503166124999552,
+        "max": 0.5957456190001267
+      },
+      "ttft_p99_s": {
+        "median": 1.8263999374998134,
+        "min": 1.7675130922498852,
+        "max": 1.8852867827497417
+      },
+      "itl_p99_s": {
+        "median": 0.4164867,
+        "min": 0.4158178,
+        "max": 0.41715559999999996
+      },
+      "goodput_frac": {
+        "median": 0.9857561003883383,
+        "min": 0.98559670781893,
+        "max": 0.9859154929577465
+      },
+      "recomputed_tokens_per_req": {
+        "median": 570.408812960065,
+        "min": 565.9115226337449,
+        "max": 574.906103286385
+      },
+      "share_of_ceiling": 1.288209949727328
+    }
+  ],
+  "paired": [
+    {
+      "workload": "visionarena",
+      "cache": "full",
+      "load": 1.2,
+      "a": "session_affinity",
+      "b": "round_robin",
+      "metric": "ttft_p99_s",
+      "seeds": 2,
+      "median": -0.34512649271326423,
+      "min": -0.36566811372457164,
+      "max": -0.3245848717019568,
+      "same_sign_all_seeds": true
+    },
+    {
+      "workload": "visionarena",
+      "cache": "full",
+      "load": 1.2,
+      "a": "session_affinity",
+      "b": "round_robin",
+      "metric": "goodput_frac",
+      "seeds": 2,
+      "median": 0.03600761591876356,
+      "min": 0.016949152542372836,
+      "max": 0.05506607929515428,
+      "same_sign_all_seeds": true
+    },
+    {
+      "workload": "visionarena",
+      "cache": "full",
+      "load": 1.2,
+      "a": "session_affinity",
+      "b": "round_robin",
+      "metric": "hit_rate",
+      "seeds": 2,
+      "median": 0.5511517306146756,
+      "min": 0.46440320290638315,
+      "max": 0.637900258322968,
+      "same_sign_all_seeds": true
+    }
+  ]
+}
