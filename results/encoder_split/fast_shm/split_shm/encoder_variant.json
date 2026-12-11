@@ -1,0 +1,1 @@
+["--compilation-config", "{\"compile_mm_encoder\": true}", "--no-enable-prefix-caching", "--mm-encoder-only"]

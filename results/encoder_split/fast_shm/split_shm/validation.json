@@ -1,0 +1,232 @@
+{
+  "ok": false,
+  "counts": {
+    "PASS": 35,
+    "WARN": 0,
+    "FAIL": 2
+  },
+  "checks": [
+    {
+      "step": "phase3",
+      "name": "visionarena cache=external load=0.6 seed=0 convs: every policy replayed the same trace",
+      "status": "PASS",
+      "detail": "fingerprints ['bf4377f26340']"
+    },
+    {
+      "step": "phase3",
+      "name": "visionarena cache=external load=0.6 seed=1 convs: every policy replayed the same trace",
+      "status": "PASS",
+      "detail": "fingerprints ['54ce2f769951']"
+    },
+    {
+      "step": "phase3",
+      "name": "visionarena cache=external load=1.2 seed=0 convs: every policy replayed the same trace",
+      "status": "PASS",
+      "detail": "fingerprints ['b80cada37a22']"
+    },
+    {
+      "step": "phase3",
+      "name": "visionarena cache=external load=1.2 seed=1 convs: every policy replayed the same trace",
+      "status": "PASS",
+      "detail": "fingerprints ['db55710adc23']"
+    },
+    {
+      "step": "phase3",
+      "name": "visionarena cache=external load=1.5 seed=0 convs: every policy replayed the same trace",
+      "status": "PASS",
+      "detail": "fingerprints ['9132793d74ca']"
+    },
+    {
+      "step": "phase3",
+      "name": "visionarena cache=external load=1.5 seed=1 convs: every policy replayed the same trace",
+      "status": "PASS",
+      "detail": "fingerprints ['98141ca94955']"
+    },
+    {
+      "step": "phase3",
+      "name": "visionarena cache=external load=0.6 seed=0 convs / round_robin: worker caches reset before the run",
+      "status": "PASS",
+      "detail": "[True]"
+    },
+    {
+      "step": "phase3",
+      "name": "visionarena cache=external load=0.6 seed=0 convs / round_robin: no failed requests",
+      "status": "PASS",
+      "detail": "189 measured"
+    },
+    {
+      "step": "phase3",
+      "name": "visionarena cache=external load=0.6 seed=0 convs / round_robin: server cache hits match client",
+      "status": "PASS",
+      "detail": "server 39456 vs client 39456"
+    },
+    {
+      "step": "phase3",
+      "name": "visionarena cache=external load=0.6 seed=0 convs / round_robin: router's prefill estimates are realistic",
+      "status": "PASS",
+      "detail": "median estimate / measured TTFT = 0.75 over 125 mostly-uncached requests with no backlog (should be 0.5-2)"
+    },
+    {
+      "step": "phase3",
+      "name": "visionarena cache=external load=0.6 seed=1 convs / round_robin: worker caches reset before the run",
+      "status": "PASS",
+      "detail": "[True]"
+    },
+    {
+      "step": "phase3",
+      "name": "visionarena cache=external load=0.6 seed=1 convs / round_robin: no failed requests",
+      "status": "PASS",
+      "detail": "217 measured"
+    },
+    {
+      "step": "phase3",
+      "name": "visionarena cache=external load=0.6 seed=1 convs / round_robin: server cache hits match client",
+      "status": "PASS",
+      "detail": "server 69504 vs client 69504"
+    },
+    {
+      "step": "phase3",
+      "name": "visionarena cache=external load=0.6 seed=1 convs / round_robin: router's prefill estimates are realistic",
+      "status": "PASS",
+      "detail": "median estimate / measured TTFT = 0.77 over 135 mostly-uncached requests with no backlog (should be 0.5-2)"
+    },
+    {
+      "step": "phase3",
+      "name": "visionarena cache=external load=1.2 seed=0 convs / round_robin: worker caches reset before the run",
+      "status": "PASS",
+      "detail": "[True]"
+    },
+    {
+      "step": "phase3",
+      "name": "visionarena cache=external load=1.2 seed=0 convs / round_robin: no failed requests",
+      "status": "PASS",
+      "detail": "425 measured"
+    },
+    {
+      "step": "phase3",
+      "name": "visionarena cache=external load=1.2 seed=0 convs / round_robin: server cache hits match client",
+      "status": "PASS",
+      "detail": "server 139328 vs client 139328"
+    },
+    {
+      "step": "phase3",
+      "name": "visionarena cache=external load=1.2 seed=0 convs / round_robin: router's prefill estimates are realistic",
+      "status": "PASS",
+      "detail": "median estimate / measured TTFT = 0.73 over 176 mostly-uncached requests with no backlog (should be 0.5-2)"
+    },
+    {
+      "step": "phase3",
+      "name": "visionarena cache=external load=1.2 seed=1 convs / round_robin: worker caches reset before the run",
+      "status": "PASS",
+      "detail": "[True]"
+    },
+    {
+      "step": "phase3",
+      "name": "visionarena cache=external load=1.2 seed=1 convs / round_robin: no failed requests",
+      "status": "PASS",
+      "detail": "454 measured"
+    },
+    {
+      "step": "phase3",
+      "name": "visionarena cache=external load=1.2 seed=1 convs / round_robin: server cache hits match client",
+      "status": "PASS",
+      "detail": "server 106688 vs client 106688"
+    },
+    {
+      "step": "phase3",
+      "name": "visionarena cache=external load=1.2 seed=1 convs / round_robin: router's prefill estimates are realistic",
+      "status": "PASS",
+      "detail": "median estimate / measured TTFT = 0.71 over 193 mostly-uncached requests with no backlog (should be 0.5-2)"
+    },
+    {
+      "step": "phase3",
+      "name": "visionarena cache=external load=1.5 seed=0 convs / round_robin: worker caches reset before the run",
+      "status": "PASS",
+      "detail": "[True]"
+    },
+    {
+      "step": "phase3",
+      "name": "visionarena cache=external load=1.5 seed=0 convs / round_robin: no failed requests",
+      "status": "PASS",
+      "detail": "513 measured"
+    },
+    {
+      "step": "phase3",
+      "name": "visionarena cache=external load=1.5 seed=0 convs / round_robin: server cache hits match client",
+      "status": "PASS",
+      "detail": "server 151632 vs client 151632"
+    },
+    {
+      "step": "phase3",
+      "name": "visionarena cache=external load=1.5 seed=0 convs / round_robin: router's prefill estimates are realistic",
+      "status": "PASS",
+      "detail": "median estimate / measured TTFT = 0.69 over 179 mostly-uncached requests with no backlog (should be 0.5-2)"
+    },
+    {
+      "step": "phase3",
+      "name": "visionarena cache=external load=1.5 seed=1 convs / round_robin: worker caches reset before the run",
+      "status": "PASS",
+      "detail": "[True]"
+    },
+    {
+      "step": "phase3",
+      "name": "visionarena cache=external load=1.5 seed=1 convs / round_robin: no failed requests",
+      "status": "FAIL",
+      "detail": "3 of 621"
+    },
+    {
+      "step": "phase3",
+      "name": "visionarena cache=external load=1.5 seed=1 convs / round_robin: every request has a TTFT",
+      "status": "FAIL",
+      "detail": "3 missing"
+    },
+    {
+      "step": "phase3",
+      "name": "visionarena cache=external load=1.5 seed=1 convs / round_robin: server cache hits match client",
+      "status": "PASS",
+      "detail": "server 197296 vs client 197296"
+    },
+    {
+      "step": "phase3",
+      "name": "visionarena cache=external load=1.5 seed=1 convs / round_robin: router's prefill estimates are realistic",
+      "status": "PASS",
+      "detail": "median estimate / measured TTFT = 0.64 over 182 mostly-uncached requests with no backlog (should be 0.5-2)"
+    },
+    {
+      "step": "phase3b",
+      "name": "visionarena cache=external load=0.6 seed=0 / round_robin: multimodal and encoder caches reset",
+      "status": "PASS",
+      "detail": "[{'prefix': True, 'mm': True, 'encoder': True}]"
+    },
+    {
+      "step": "phase3b",
+      "name": "visionarena cache=external load=0.6 seed=1 / round_robin: multimodal and encoder caches reset",
+      "status": "PASS",
+      "detail": "[{'prefix': True, 'mm': True, 'encoder': True}]"
+    },
+    {
+      "step": "phase3b",
+      "name": "visionarena cache=external load=1.2 seed=0 / round_robin: multimodal and encoder caches reset",
+      "status": "PASS",
+      "detail": "[{'prefix': True, 'mm': True, 'encoder': True}]"
+    },
+    {
+      "step": "phase3b",
+      "name": "visionarena cache=external load=1.2 seed=1 / round_robin: multimodal and encoder caches reset",
+      "status": "PASS",
+      "detail": "[{'prefix': True, 'mm': True, 'encoder': True}]"
+    },
+    {
+      "step": "phase3b",
+      "name": "visionarena cache=external load=1.5 seed=0 / round_robin: multimodal and encoder caches reset",
+      "status": "PASS",
+      "detail": "[{'prefix': True, 'mm': True, 'encoder': True}]"
+    },
+    {
+      "step": "phase3b",
+      "name": "visionarena cache=external load=1.5 seed=1 / round_robin: multimodal and encoder caches reset",
+      "status": "PASS",
+      "detail": "[{'prefix': True, 'mm': True, 'encoder': True}]"
+    }
+  ]
+}

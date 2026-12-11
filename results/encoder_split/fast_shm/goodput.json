@@ -1,0 +1,100 @@
+{
+ "slo_ttft_s": 2.0,
+ "slo_tpot_s": 0.1,
+ "target": 0.9,
+ "curves": [
+  {
+   "setting": "split_shm \u00b7 round-robin",
+   "loads": [
+    0.6,
+    1.2,
+    1.5
+   ],
+   "attain_mean": [
+    0.9623655913978495,
+    0.8817310183985488,
+    0.8157047207390457
+   ],
+   "n": [
+    406,
+    879,
+    1134
+   ],
+   "seeds": [
+    0,
+    1
+   ],
+   "goodput": 1.0640609287908576,
+   "bound": "exact",
+   "goodput_per_seed": [
+    1.2635250412768297,
+    0.9430675437189154
+   ],
+   "source": [
+    "raw"
+   ]
+  }
+ ],
+ "cells": [
+  {
+   "setting": "split_shm \u00b7 round-robin",
+   "load": 0.6,
+   "seed": 0,
+   "source": "raw",
+   "n": 189,
+   "attain": 0.9523809523809523,
+   "attain_ttft": 0.9576719576719577,
+   "attain_tpot": 0.9947089947089947
+  },
+  {
+   "setting": "split_shm \u00b7 round-robin",
+   "load": 0.6,
+   "seed": 1,
+   "source": "raw",
+   "n": 217,
+   "attain": 0.9723502304147466,
+   "attain_ttft": 0.9723502304147466,
+   "attain_tpot": 1.0
+  },
+  {
+   "setting": "split_shm \u00b7 round-robin",
+   "load": 1.2,
+   "seed": 0,
+   "source": "raw",
+   "n": 425,
+   "attain": 0.9176470588235294,
+   "attain_ttft": 0.9176470588235294,
+   "attain_tpot": 1.0
+  },
+  {
+   "setting": "split_shm \u00b7 round-robin",
+   "load": 1.2,
+   "seed": 1,
+   "source": "raw",
+   "n": 454,
+   "attain": 0.8458149779735683,
+   "attain_ttft": 0.8546255506607929,
+   "attain_tpot": 0.9911894273127754
+  },
+  {
+   "setting": "split_shm \u00b7 round-robin",
+   "load": 1.5,
+   "seed": 0,
+   "source": "raw",
+   "n": 513,
+   "attain": 0.834307992202729,
+   "attain_ttft": 0.834307992202729,
+   "attain_tpot": 0.9961013645224172
+  },
+  {
+   "setting": "split_shm \u00b7 round-robin",
+   "load": 1.5,
+   "seed": 1,
+   "source": "raw",
+   "n": 621,
+   "attain": 0.7971014492753623,
+   "attain_ttft": 0.8099838969404187,
+   "attain_tpot": 0.9549114331723028
+  }
+ ]
+}
