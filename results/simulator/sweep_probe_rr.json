@@ -1,0 +1,66 @@
+{
+ "args": {
+  "cells": [
+   "results/phase3b/probe/visionarena/cache-full/load-1.2/seed-0/round_robin"
+  ],
+  "load0": 1.2,
+  "loads": [
+   0.3,
+   0.6,
+   1.2,
+   1.5,
+   1.8,
+   2.4
+  ],
+  "budget": 2048,
+  "encoder": "colocated",
+  "cost": "calibration/results/step_cost_t4.json",
+  "slo_ttft": 2.0,
+  "slo_tpot": 0.1,
+  "target": 0.9,
+  "warmup": 30.0,
+  "out": "results/simulator/sweep_probe_rr.json"
+ },
+ "curve": [
+  {
+   "load": 0.3,
+   "attain": 0.981651376146789,
+   "ttft_p90": 1.0663080100469133,
+   "itl_p99": 0.01994372460632121
+  },
+  {
+   "load": 0.6,
+   "attain": 0.9767441860465116,
+   "ttft_p90": 1.1158983877743025,
+   "itl_p99": 0.03444553551192643
+  },
+  {
+   "load": 1.2,
+   "attain": 0.9358288770053476,
+   "ttft_p90": 1.332153050116034,
+   "itl_p99": 0.3722416709873215
+  },
+  {
+   "load": 1.5,
+   "attain": 0.9037433155080213,
+   "ttft_p90": 1.7078645623366189,
+   "itl_p99": 0.46838592333044254
+  },
+  {
+   "load": 1.8,
+   "attain": 0.8663101604278075,
+   "ttft_p90": 2.0365511056307617,
+   "itl_p99": 0.601664196540529
+  },
+  {
+   "load": 2.4,
+   "attain": 0.2192513368983957,
+   "ttft_p90": 3.3976635538535738,
+   "itl_p99": 1.0247990190729723
+  }
+ ],
+ "goodput": {
+  "value": 1.5299999999999994,
+  "bound": "exact"
+ }
+}

@@ -1,0 +1,1 @@
+["--max-num-batched-tokens", "512", "--ec-transfer-config", "{\"ec_connector\": \"ECExampleConnector\", \"ec_role\": \"ec_consumer\", \"ec_connector_extra_config\": {\"shared_storage_path\": \"/tmp/kvsim_ec_cache\"}}"]

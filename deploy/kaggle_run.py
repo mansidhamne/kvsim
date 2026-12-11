@@ -18,6 +18,7 @@ from __future__ import annotations
 import argparse
 import asyncio
 import json
+import shlex
 import platform
 import subprocess
 import sys
@@ -257,6 +258,7 @@ def phase3b_cmd(a: argparse.Namespace) -> int:
     info = env_info()
     info.update({"phase": "3b", "config": {k: v for k, v in cfg.__dict__.items() if k != "va_paths"},
                  "va_shards": a.va_shards if a.workload == "visionarena" else None,
+                 "engine_args": a.engine_args,
                  "cost_model": cost.__dict__, "first_trace_stats": ws,
                  "caches": {c: _cache_blocks(c, ws["peak_live_blocks"]) for c in caches}})
     n_gpus = max(1, a.gpus)
@@ -264,13 +266,14 @@ def phase3b_cmd(a: argparse.Namespace) -> int:
     save(info, out / "env.json")
     print(json.dumps({k: info[k] for k in ("nvidia_smi", "vllm", "first_trace_stats", "caches")},
                      indent=2, default=str))
-    opts = RequestOptions(model="mock" if a.external else "model", history=a.history)
+    opts = RequestOptions(model=a.request_model or ("mock" if a.external else "model"), history=a.history)
     cells: list[dict] = []
     for label in (["external"] if a.external else caches):
         blocks = None if a.external else _cache_blocks(label, ws["peak_live_blocks"])
         serve = ServeConfig(model=a.model, gpu_memory_utilization=round(0.9 / per_gpu - 0.02, 2),
                             max_model_len=a.max_model_len, attention_backend=a.attention_backend,
-                            num_gpu_blocks_override=blocks)
+                            num_gpu_blocks_override=blocks,
+                            extra_args=tuple(shlex.split(a.engine_args)))
         ctx = nullcontext(None) if a.external else VllmWorkers(
             [WorkerSpec(port=8001 + i, gpu=i % n_gpus) for i in range(a.workers)], serve,
             out / "logs" / f"cache-{label}")
@@ -368,6 +371,10 @@ def main() -> None:
                      help="assistant turns in follow-ups: the model's own replies (real chat) or the "
                           "trace's canned replies (identical prompts, but replies never hit the cache)")
     p3b.add_argument("--quick", action="store_true")
+    p3b.add_argument("--request-model", default=None,
+                     help="model name sent in requests (default: 'mock' with --external, else 'model')")
+    p3b.add_argument("--engine-args", default="",
+                     help="extra `vllm serve` flags for every worker, e.g. '--max-num-batched-tokens 512'")
     a = ap.parse_args()
     if a.cmd == "phase3b":
         sys.exit(phase3b_cmd(a))

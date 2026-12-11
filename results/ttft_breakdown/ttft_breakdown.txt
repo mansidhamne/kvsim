@@ -1,0 +1,7 @@
+setting                            load seed | client TTFT | encoder  queue  prefill  other  (mean s)
+colocated2 · session-affinity       0.6    0 |    0.621    |  0.000  0.000  0.526  0.095
+colocated2 · session-affinity       1.2    0 |    0.734    |  0.000  0.000  0.599  0.135
+colocated2 · session-affinity       1.5    0 |    0.781    |  0.000  0.000  0.630  0.151
+split · round-robin                 0.6    0 |    0.792    |  0.459  0.000  0.279  0.055
+split · round-robin                 1.2    0 |    1.190    |  0.651  0.022  0.407  0.111
+split · round-robin                 1.5    0 |    1.561    |  0.813  0.092  0.515  0.141

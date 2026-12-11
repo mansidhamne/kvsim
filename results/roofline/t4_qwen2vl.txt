@@ -1,0 +1,21 @@
+Tesla T4: 65.0 TFLOP/s fp16, 320.0 GB/s -> ridge 203 FLOP/byte
+Qwen2-VL-2B (LLM): 1.54 B params, KV 28.0 KiB/token; vision 629 M params
+
+phase                                  intensity  bound    t@peak   t@realistic
+decode B=1 ctx=1500                          1.1  memory      9.8ms     13.0ms
+decode B=8 ctx=1500                          7.8  memory     10.7ms     14.3ms
+decode B=32 ctx=1500                        24.0  memory     13.9ms     18.6ms
+decode B=128 ctx=1500                       49.8  memory     26.9ms     35.8ms
+prefill 64 tokens                           64.1  memory      9.7ms     12.9ms
+prefill 512 tokens                         516.8  compute    24.7ms     70.5ms
+prefill 2048 tokens                       2124.5  compute   102.8ms    293.8ms
+encoder image 256 tokens                   916.2  compute    22.5ms     64.2ms
+encoder image 756 tokens                  2357.9  compute    81.6ms    233.1ms
+encoder image 1600 tokens                 4400.0  compute   227.1ms    649.0ms
+
+fitted step cost vs roofline (realistic efficiency)
+  decode step floor (read weights)             fit  1.60e-02s  roofline  1.29e-02s  x 1.24  memory-bound
+  per context token in decode (read KV)        fit  7.07e-08s  roofline  1.19e-07s  x 0.59  memory-bound
+  per prefill token                            fit  1.51e-04s  roofline  1.36e-04s  x 1.12  compute-bound
+  encoder per image token (600-token image)    fit  4.45e-04s  roofline  2.90e-04s  x 1.53  compute-bound
+  per extra sequence in decode                 fit  1.20e-03s  roofline  1.36e-04s  x 8.84  fit >> roofline: per-sequence overhead (sampling, scheduling, eager launches)

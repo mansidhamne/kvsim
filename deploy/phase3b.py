@@ -125,11 +125,28 @@ def rotated(policies: tuple[str, ...], k: int) -> list[str]:
     return list(policies[k:] + policies[:k])
 
 
+async def snapshot_metrics(urls, path: Path) -> None:
+    """Raw /metrics text of every worker (and of an E+PD encoder instance, via the front door's
+    /metrics_encoder), for histogram deltas per cell: bench.ttft_breakdown."""
+    out = {}
+    async with aiohttp.ClientSession(timeout=aiohttp.ClientTimeout(total=5)) as s:
+        for u in urls:
+            for route in ("/metrics", "/metrics_encoder"):
+                try:
+                    async with s.get(u.rstrip("/") + route) as r:
+                        if r.status == 200:
+                            out[u + route] = await r.text()
+                except Exception:  # noqa: BLE001
+                    pass
+    path.write_text(json.dumps(out))
+
+
 async def run_cell(urls, policy, trace, pool, cost: CostModel, cfg: Phase3bConfig, out_dir: Path,
                    opts: RequestOptions, labels: dict, progress=print) -> dict:
     out_dir.mkdir(parents=True, exist_ok=True)
     resets = await reset_all(urls)
     before = await worker_counters(urls)
+    await snapshot_metrics(urls, out_dir / "metrics_before.json")
     rcfg = RouterConfig(workers=urls, policy=policy, alpha=cfg.alpha, cost=cost, seed=labels["seed"])
     t0 = time.perf_counter()
     async with RouterRunner(rcfg) as rr:
@@ -142,6 +159,7 @@ async def run_cell(urls, policy, trace, pool, cost: CostModel, cfg: Phase3bConfi
         retries = rr.router.counters.get("retries", 0)
     wall = time.perf_counter() - t0
     after = await worker_counters(urls)
+    await snapshot_metrics(urls, out_dir / "metrics_after.json")
 
     recs = [asdict(r) for r in records]
     write_jsonl(records, out_dir / "requests.jsonl",

@@ -1,0 +1,20 @@
+{
+ "model": "Qwen/Qwen3-VL-2B-Instruct",
+ "serves": true,
+ "cached_tokens_reported": 720,
+ "decode": {
+  "1": {
+   "itl_p50_s": 0.06549998499986032,
+   "n": 171
+  },
+  "8": {
+   "itl_p50_s": 0.022244197500072005,
+   "n": 1272
+  },
+  "32": {
+   "itl_p50_s": 0.038076505499930136,
+   "n": 5088
+  }
+ },
+ "bench_error": "<HTTPError 400: 'Bad Request'>"
+}

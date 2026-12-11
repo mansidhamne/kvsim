@@ -36,7 +36,9 @@ def looks_like_text(s: str, min_len: int = 1) -> tuple[bool, str]:
     run, longest, prev = 0, 0, None
     for ch in s:
         run = run + 1 if ch == prev else 1
-        longest, prev = max(longest, run), ch
+        if ch not in "-=_*|#~. \n\t":     # markdown tables, rules and indentation repeat legitimately
+            longest = max(longest, run)
+        prev = ch
     if longest >= 10:
         return False, f"one character repeated {longest} times"
     words = s.split()
@@ -195,7 +197,7 @@ def check_load(rows: list[dict], output_tokens: int, block_size: int = 16) -> li
             good, why = looks_like_text(text)
             if not good:
                 c.append(Check("load", f"concurrency {n}: outputs are readable text", FAIL,
-                               f"{why}: {text[:60]!r}"))
+                               why))
                 break
     tput = [r.get("req_per_s") or 0 for r in rows]
     drops = [(rows[i]["concurrency"], rows[i + 1]["concurrency"]) for i in range(len(rows) - 1)
@@ -327,7 +329,7 @@ def validate_phase3(cells: list[dict], block_size: int = 16) -> dict:
         for text in s.get("sample_outputs") or []:
             good, why = looks_like_text(text)
             if not good:
-                checks.append(Check("phase3", f"{tag}: outputs are readable text", FAIL, f"{why}: {text[:50]!r}"))
+                checks.append(Check("phase3", f"{tag}: outputs are readable text", FAIL, why))   # no reply text: replies derive from the dataset
                 break
         srv, cli = (c.get("server") or {}).get("prefix_hits"), (c.get("client_all") or {}).get("cached_tokens")
         if srv is None:
@@ -418,7 +420,7 @@ def validate_phase3b(cells: list[dict], block_size: int = 16) -> dict:
         groups[(c["workload"], c["cache"], c["load"])][c["policy"]].add(c.get("order_index"))
         seeds[(c["workload"], c["cache"], c["load"])].add(c["seed"])
     for key, by_pol in groups.items():
-        if len(seeds[key]) >= 2:
+        if len(seeds[key]) >= 2 and len(by_pol) >= 2:   # one policy has nothing to rotate against
             fixed = [p for p, idx in by_pol.items() if len(idx) < 2]
             checks.append(Check("phase3b", f"{key[0]} cache={key[1]} load={key[2]:g}: policy order rotated across seeds",
                                 FAIL if fixed else PASS, f"same position every time: {fixed}" if fixed else ""))

@@ -1,0 +1,283 @@
+{
+ "slo_ttft_s": 2.0,
+ "slo_tpot_s": 0.1,
+ "target": 0.9,
+ "curves": [
+  {
+   "setting": "graphs \u00b7 round-robin",
+   "loads": [
+    0.9,
+    1.2,
+    1.5,
+    1.8,
+    2.1
+   ],
+   "attain_mean": [
+    0.9394811187494114,
+    0.9518199733379702,
+    0.8130700261494513,
+    0.4349107909550616,
+    0.2579738562091503
+   ],
+   "n": [
+    657,
+    912,
+    1096,
+    1374,
+    1615
+   ],
+   "seeds": [
+    0,
+    1
+   ],
+   "goodput": 1.312043228241873,
+   "bound": "exact",
+   "goodput_per_seed": [
+    1.4490092722674908,
+    1.2528769608366235
+   ],
+   "source": [
+    "raw"
+   ]
+  },
+  {
+   "setting": "graphs \u00b7 session-affinity",
+   "loads": [
+    0.9,
+    1.2,
+    1.5,
+    1.8,
+    2.1
+   ],
+   "attain_mean": [
+    0.9769940672379697,
+    0.9857561003883383,
+    0.9030724766115145,
+    0.6347549534077537,
+    0.36424836601307187
+   ],
+   "n": [
+    657,
+    912,
+    1096,
+    1374,
+    1615
+   ],
+   "seeds": [
+    0,
+    1
+   ],
+   "goodput": 1.5034352694242574,
+   "bound": "exact",
+   "goodput_per_seed": [
+    1.6188985601717825,
+    1.3816368024573977
+   ],
+   "source": [
+    "raw"
+   ]
+  }
+ ],
+ "cells": [
+  {
+   "setting": "graphs \u00b7 round-robin",
+   "load": 0.9,
+   "seed": 0,
+   "source": "raw",
+   "n": 287,
+   "attain": 0.9303135888501742,
+   "attain_ttft": 0.9372822299651568,
+   "attain_tpot": 0.9860627177700348
+  },
+  {
+   "setting": "graphs \u00b7 session-affinity",
+   "load": 0.9,
+   "seed": 0,
+   "source": "raw",
+   "n": 287,
+   "attain": 0.975609756097561,
+   "attain_ttft": 0.9790940766550522,
+   "attain_tpot": 0.9965156794425087
+  },
+  {
+   "setting": "graphs \u00b7 round-robin",
+   "load": 0.9,
+   "seed": 1,
+   "source": "raw",
+   "n": 370,
+   "attain": 0.9486486486486486,
+   "attain_ttft": 0.9567567567567568,
+   "attain_tpot": 0.9891891891891892
+  },
+  {
+   "setting": "graphs \u00b7 session-affinity",
+   "load": 0.9,
+   "seed": 1,
+   "source": "raw",
+   "n": 370,
+   "attain": 0.9783783783783784,
+   "attain_ttft": 0.9864864864864865,
+   "attain_tpot": 0.9918918918918919
+  },
+  {
+   "setting": "graphs \u00b7 round-robin",
+   "load": 1.5,
+   "seed": 0,
+   "source": "raw",
+   "n": 499,
+   "attain": 0.8857715430861723,
+   "attain_ttft": 0.9298597194388778,
+   "attain_tpot": 0.9418837675350702
+  },
+  {
+   "setting": "graphs \u00b7 session-affinity",
+   "load": 1.5,
+   "seed": 0,
+   "source": "raw",
+   "n": 499,
+   "attain": 0.9619238476953907,
+   "attain_ttft": 0.969939879759519,
+   "attain_tpot": 0.9899799599198397
+  },
+  {
+   "setting": "graphs \u00b7 round-robin",
+   "load": 1.5,
+   "seed": 1,
+   "source": "raw",
+   "n": 597,
+   "attain": 0.7403685092127303,
+   "attain_ttft": 0.8324958123953099,
+   "attain_tpot": 0.8375209380234506
+  },
+  {
+   "setting": "graphs \u00b7 session-affinity",
+   "load": 1.5,
+   "seed": 1,
+   "source": "raw",
+   "n": 597,
+   "attain": 0.8442211055276382,
+   "attain_ttft": 0.8911222780569514,
+   "attain_tpot": 0.9363484087102177
+  },
+  {
+   "setting": "graphs \u00b7 round-robin",
+   "load": 1.8,
+   "seed": 0,
+   "source": "raw",
+   "n": 669,
+   "attain": 0.617339312406577,
+   "attain_ttft": 0.8355754857997011,
+   "attain_tpot": 0.7279521674140508
+  },
+  {
+   "setting": "graphs \u00b7 session-affinity",
+   "load": 1.8,
+   "seed": 0,
+   "source": "raw",
+   "n": 669,
+   "attain": 0.8056801195814649,
+   "attain_ttft": 0.9073243647234679,
+   "attain_tpot": 0.8654708520179372
+  },
+  {
+   "setting": "graphs \u00b7 round-robin",
+   "load": 1.8,
+   "seed": 1,
+   "source": "raw",
+   "n": 705,
+   "attain": 0.2524822695035461,
+   "attain_ttft": 0.750354609929078,
+   "attain_tpot": 0.2936170212765957
+  },
+  {
+   "setting": "graphs \u00b7 session-affinity",
+   "load": 1.8,
+   "seed": 1,
+   "source": "raw",
+   "n": 705,
+   "attain": 0.46382978723404256,
+   "attain_ttft": 0.8382978723404255,
+   "attain_tpot": 0.49645390070921985
+  },
+  {
+   "setting": "graphs \u00b7 round-robin",
+   "load": 2.1,
+   "seed": 0,
+   "source": "raw",
+   "n": 765,
+   "attain": 0.31241830065359477,
+   "attain_ttft": 0.7241830065359477,
+   "attain_tpot": 0.38300653594771245
+  },
+  {
+   "setting": "graphs \u00b7 session-affinity",
+   "load": 2.1,
+   "seed": 0,
+   "source": "raw",
+   "n": 765,
+   "attain": 0.46143790849673205,
+   "attain_ttft": 0.8562091503267973,
+   "attain_tpot": 0.5098039215686274
+  },
+  {
+   "setting": "graphs \u00b7 round-robin",
+   "load": 2.1,
+   "seed": 1,
+   "source": "raw",
+   "n": 850,
+   "attain": 0.20352941176470588,
+   "attain_ttft": 0.6435294117647059,
+   "attain_tpot": 0.2223529411764706
+  },
+  {
+   "setting": "graphs \u00b7 session-affinity",
+   "load": 2.1,
+   "seed": 1,
+   "source": "raw",
+   "n": 850,
+   "attain": 0.26705882352941174,
+   "attain_ttft": 0.7423529411764705,
+   "attain_tpot": 0.2964705882352941
+  },
+  {
+   "setting": "graphs \u00b7 round-robin",
+   "load": 1.2,
+   "seed": 0,
+   "source": "raw",
+   "n": 426,
+   "attain": 0.9694835680751174,
+   "attain_ttft": 0.971830985915493,
+   "attain_tpot": 0.9976525821596244
+  },
+  {
+   "setting": "graphs \u00b7 session-affinity",
+   "load": 1.2,
+   "seed": 0,
+   "source": "raw",
+   "n": 426,
+   "attain": 0.9859154929577465,
+   "attain_ttft": 0.9929577464788732,
+   "attain_tpot": 0.9929577464788732
+  },
+  {
+   "setting": "graphs \u00b7 round-robin",
+   "load": 1.2,
+   "seed": 1,
+   "source": "raw",
+   "n": 486,
+   "attain": 0.934156378600823,
+   "attain_ttft": 0.9444444444444444,
+   "attain_tpot": 0.9897119341563786
+  },
+  {
+   "setting": "graphs \u00b7 session-affinity",
+   "load": 1.2,
+   "seed": 1,
+   "source": "raw",
+   "n": 486,
+   "attain": 0.98559670781893,
+   "attain_ttft": 0.9897119341563786,
+   "attain_tpot": 0.9958847736625515
+  }
+ ]
+}
