@@ -182,7 +182,7 @@ def plot_cells(cells: list[dict], out_png: Path, title: str = "") -> None:
 
 # ------------------------------------------------------------------------------- phase 3b
 
-METRICS = ("hit_rate", "ttft_p50_s", "ttft_p99_s", "itl_p99_s", "goodput_frac",
+METRICS = ("hit_rate", "ttft_p50_s", "ttft_p90_s", "ttft_p99_s", "itl_p99_s", "goodput_frac",
            "recomputed_tokens_per_req")
 
 
