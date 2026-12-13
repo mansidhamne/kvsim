@@ -117,7 +117,7 @@ def main() -> None:
     for i, (name, extra) in enumerate(variants().items()):
         if a.only and name not in a.only.split(","):
             continue
-        cfg = ServeConfig(gpu_memory_utilization=0.5, extra_args=extra)
+        cfg = ServeConfig(gpu_memory_utilization=0.9 if name == "worker" else 0.5, extra_args=extra)  # worker needs KV room
         try:
             ws = VllmWorkers([WorkerSpec(port=8001, gpu=0)], cfg, log_dir=out / f"logs_{name}").__enter__()
         except Exception as e:  # noqa: BLE001
