@@ -1,0 +1,5 @@
+least_requests               goodput 1.2495907738095235 (exact)   load:attain/itl_p99/capped  1.2:0.914/0.45s/0%  1.5:0.832/0.67s/0%  1.8:0.527/0.98s/0%  2.1:0.184/1.45s/0%
+least_loaded                 goodput 1.4064496605938395 (exact)   load:attain/itl_p99/capped  1.2:0.960/0.47s/0%  1.5:0.873/0.64s/0%  1.8:0.548/0.88s/0%  2.1:0.188/1.38s/0%
+stall_aware_a0.25            goodput 1.2829189296925605 (exact)   load:attain/itl_p99/capped  1.2:0.920/0.45s/0%  1.5:0.847/0.67s/0%  1.8:0.531/1.00s/0%  2.1:0.186/1.43s/0%
+stall_aware_a0.5             goodput 1.217860496968539 (exact)   load:attain/itl_p99/capped  1.2:0.906/0.46s/0%  1.5:0.811/0.69s/0%  1.8:0.512/0.96s/0%  2.1:0.183/1.54s/0%
+stall_aware_a1               goodput   None (none)   load:attain/itl_p99/capped  1.2:0.897/0.44s/0%  1.5:0.785/0.70s/0%  1.8:0.479/1.11s/0%  2.1:0.187/1.60s/0%

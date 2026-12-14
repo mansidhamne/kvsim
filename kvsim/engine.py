@@ -35,6 +35,8 @@ class StepCost:
     per_prefill_token_s: float = 9.0e-5 # per prefill token (GEMMs)
     attn_s: float = 3.2e-7              # x chunk x (done + chunk / 2): prefill attention
     encoder_per_image_token_s: float = 4.45e-4  # vision encoder, whole image at once
+    encoder_per_image_s: float = 0.0            # + per image (colocated only)
+    encoder_per_image_token2_s: float = 0.0     # + x tokens^2: ViT full attention (colocated only)
     separate_encoder_per_image_token_s: float | None = None  # encoder-only instance (None: same)
     load_per_image_token_s: float = 2.0e-5      # read embeddings from the encoder instance (E+PD)
     ttft_overhead_s: float = 0.03       # HTTP, router, preprocessing outside the engine
@@ -51,6 +53,13 @@ class EngineConfig:
     # "separate" only: images with fewer uncached tokens than this are encoded in place by the
     # engine (selective offload); 0 sends every image to the encoder instance
     offload_min_tokens: int = 0
+
+
+def encoder_s(cost: StepCost, n: int) -> float:
+    """Colocated vision-encoder seconds for one image of n tokens."""
+    if not n:
+        return 0.0
+    return cost.encoder_per_image_s + cost.encoder_per_image_token_s * n + cost.encoder_per_image_token2_s * n * n
 
 
 @dataclass
@@ -95,43 +104,60 @@ def _separate_encoder(reqs: list[SimRequest], cost: StepCost, min_tokens: int = 
             r.ready_s = r.arrival_s
 
 
-def simulate_engine(reqs: list[SimRequest], cost: StepCost, cfg: EngineConfig,
-                    stall_s: float = 0.15) -> dict:
-    """Run one engine over `reqs` (mutated in place with token times). Returns step statistics."""
-    reqs = sorted(reqs, key=lambda r: r.arrival_s)
-    if cfg.encoder == "separate":
-        _separate_encoder(reqs, cost, cfg.offload_min_tokens)
-    else:
-        for r in reqs:
-            r.ready_s = r.arrival_s
-    pending = deque(sorted(reqs, key=lambda r: r.ready_s))
-    waiting: deque[SimRequest] = deque()
-    running: list[SimRequest] = []      # admitted: prefilling or decoding
-    t, steps, long_steps = 0.0, 0, 0
-    while pending or waiting or running:
-        while pending and pending[0].ready_s <= t:
-            waiting.append(pending.popleft())
-        if not waiting and not running:
-            t = pending[0].ready_s
-            continue
+class Engine:
+    """One engine advanced step by step, so a router can look at its state between steps."""
+
+    def __init__(self, cost: StepCost, cfg: EngineConfig, stall_s: float = 0.15):
+        self.cost, self.cfg, self.stall_s = cost, cfg, stall_s
+        self.pending: deque[SimRequest] = deque()   # not ready yet (separate encoder), by ready_s
+        self.waiting: deque[SimRequest] = deque()
+        self.running: list[SimRequest] = []         # admitted: prefilling or decoding
+        self.t, self.steps, self.long_steps = 0.0, 0, 0
+
+    def add(self, r: SimRequest) -> None:
+        """Requests must be added in ready_s order."""
+        self.pending.append(r)
+
+    def busy(self) -> bool:
+        return bool(self.pending or self.waiting or self.running)
+
+    def n_decoding(self) -> int:
+        return sum(1 for r in self.running if r.first_token_s is not None)
+
+    def backlog_s(self) -> float:
+        """Rough seconds of prefill + encoder work queued ahead of a new request."""
+        c = self.cost
+        todo = [r for r in self.running if r.first_token_s is None] + list(self.waiting) + list(self.pending)
+        return sum(c.per_prefill_token_s * (r.to_prefill - r.done_prefill)
+                   + (0 if r.encoded else encoder_s(c, r.image_tokens)) for r in todo)
+
+    def step(self) -> None:
+        """Run one engine step (or jump to the next ready request when idle)."""
+        cost, cfg = self.cost, self.cfg
+        while self.pending and self.pending[0].ready_s <= self.t:
+            self.waiting.append(self.pending.popleft())
+        if not self.waiting and not self.running:
+            if self.pending:
+                self.t = self.pending[0].ready_s
+            return
         budget = cfg.max_num_batched_tokens
-        decoding = [r for r in running if r.first_token_s is not None]
+        decoding = [r for r in self.running if r.first_token_s is not None]
         n_dec = len(decoding)
         budget -= n_dec
         ctx = sum(r.prompt_tokens + len(r.token_times) for r in decoding)
         chunks: list[tuple[SimRequest, int]] = []
-        enc_tokens = 0
+        enc_s = 0.0
         load_tokens = 0
-        for r in running:
+        for r in self.running:
             if r.first_token_s is None and budget > 0:
                 c = min(r.to_prefill - r.done_prefill, budget)
                 chunks.append((r, c))
                 budget -= c
-        while waiting and budget > 0 and len(running) < cfg.max_num_seqs:
-            r = waiting.popleft()
-            running.append(r)
+        while self.waiting and budget > 0 and len(self.running) < cfg.max_num_seqs:
+            r = self.waiting.popleft()
+            self.running.append(r)
             if r.image_tokens and not r.encoded:
-                enc_tokens += r.image_tokens
+                enc_s += encoder_s(cost, r.image_tokens)
                 r.encoded = True
                 if cfg.encoder_own_step:
                     continue
@@ -144,20 +170,36 @@ def simulate_engine(reqs: list[SimRequest], cost: StepCost, cfg: EngineConfig,
         attn = sum(c * (r.cached_tokens + r.done_prefill + c / 2) for r, c in chunks)
         dt = (cost.base_s + cost.per_decode_s * n_dec + cost.per_ctx_token_s * ctx
               + cost.per_prefill_token_s * pre + cost.attn_s * attn
-              + cost.encoder_per_image_token_s * enc_tokens + cost.load_per_image_token_s * load_tokens)
-        t += dt
-        steps += 1
-        long_steps += dt > stall_s
+              + enc_s + cost.load_per_image_token_s * load_tokens)
+        self.t += dt
+        self.steps += 1
+        self.long_steps += dt > self.stall_s
         for r in decoding:
-            r.token_times.append(t)
+            r.token_times.append(self.t)
         for r, c in chunks:
             r.done_prefill += c
             if r.done_prefill >= r.to_prefill:
-                r.first_token_s = t + cost.ttft_overhead_s
-                r.token_times.append(t)
-        running = [r for r in running
-                   if not (r.first_token_s is not None and len(r.token_times) >= r.output_tokens)]
-    return {"steps": steps, "long_steps": long_steps, "end_s": t}
+                r.first_token_s = self.t + cost.ttft_overhead_s
+                r.token_times.append(self.t)
+        self.running = [r for r in self.running
+                        if not (r.first_token_s is not None and len(r.token_times) >= r.output_tokens)]
+
+
+def simulate_engine(reqs: list[SimRequest], cost: StepCost, cfg: EngineConfig,
+                    stall_s: float = 0.15) -> dict:
+    """Run one engine over `reqs` (mutated in place with token times). Returns step statistics."""
+    reqs = sorted(reqs, key=lambda r: r.arrival_s)
+    if cfg.encoder == "separate":
+        _separate_encoder(reqs, cost, cfg.offload_min_tokens)
+    else:
+        for r in reqs:
+            r.ready_s = r.arrival_s
+    e = Engine(cost, cfg, stall_s)
+    for r in sorted(reqs, key=lambda r: r.ready_s):
+        e.add(r)
+    while e.busy():
+        e.step()
+    return {"steps": e.steps, "long_steps": e.long_steps, "end_s": e.t}
 
 
 def from_records(records: list[dict]) -> list[SimRequest]:

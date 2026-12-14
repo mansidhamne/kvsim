@@ -61,3 +61,14 @@ def test_selective_offload_keeps_small_images_in_place():
     reqs = mk()
     simulate_engine(reqs, cost, EngineConfig(encoder="separate"))
     assert reqs[0].ready_s > 0                                # default: everything offloaded
+
+
+def test_cap_image_shrinks_prompt_and_encoder_work():
+    from bench.sim_place import cap_image
+    from kvsim.engine import SimRequest, StepCost, encoder_s
+    r = SimRequest("1:0", 0.0, prompt_tokens=700, cached_tokens=0, image_tokens=626, output_tokens=10)
+    assert cap_image(r, 626, 384) == 384
+    assert (r.prompt_tokens, r.image_tokens) == (458, 384)
+    c = StepCost(encoder_per_image_s=0.03, encoder_per_image_token_s=2.5e-4, encoder_per_image_token2_s=3.4e-7)
+    assert encoder_s(c, 1024) > 4 * encoder_s(c, 256)     # superlinear, as profiled
+    assert encoder_s(c, 0) == 0.0
