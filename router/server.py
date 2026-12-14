@@ -25,7 +25,11 @@ from __future__ import annotations
 
 import argparse
 import asyncio
+import base64
+import hashlib
+import io
 import json
+import math
 import time
 import uuid
 from dataclasses import dataclass, field
@@ -56,6 +60,11 @@ class RouterConfig:
     decision_log: str | None = None         # JSONL path
     seed: int = 0
     request_timeout_s: float = 900.0
+    # Load-triggered image downscaling: a conversation whose first turn lands on a worker with
+    # >= cap_when_decoding requests decoding gets its images shrunk to <= image_cap_tokens visual
+    # tokens (Qwen2-VL: one per 28x28 px) on every turn, so its cached prefix stays identical.
+    image_cap_tokens: int = 0               # 0 = off
+    cap_when_decoding: int = 0              # 0 = always cap
 
 
 class Router:
@@ -68,12 +77,15 @@ class Router:
         self._capacity_known = [cfg.capacity_blocks is not None] * n
         self.policy = make_policy(cfg.policy, cfg.seed, **self._policy_kw())
         self._img_cache: dict = {}
+        self._capped_conv: dict[str, bool] = {}
+        self._small: dict[str, str] = {}    # shortcut: grows with distinct images; fine per run
         self.log_rows: list[dict] = []
         self.counters = {"requests": 0, "errors": 0, "decision_s_sum": 0.0}
 
     def reset(self) -> None:
         self.index.reset()
         self.policy = make_policy(self.cfg.policy, self.cfg.seed, **self._policy_kw())
+        self._capped_conv.clear()
         for l in self.loads:
             l.inflight.clear()
             l.routed = 0
@@ -121,6 +133,10 @@ class Router:
         self.counters["decision_s_sum"] += decision_s
 
         load = self.loads[d.wid]
+        capped = self._maybe_cap(body, conv, load)
+        if capped:     # the prompt changed: re-hash so the cache index sees what the engine sees
+            info = prompt_info(messages_of(body), self.cost.block_size,
+                               self.cost.image_cost_multiplier, self._img_cache)
         load.routed += 1
         fl = InFlight(rid, info.blocks, d.est_prefill_s, d.full_prefill_s, time.perf_counter())
         load.inflight[rid] = fl
@@ -131,7 +147,8 @@ class Router:
                "decision_ms": round(decision_s * 1e3, 3), "prompt_tokens_est": info.n_tokens,
                "blocks": len(info.blocks), "predicted_hit_tokens": d.predicted_hit_blocks * self.cost.block_size,
                "predicted_resident_tokens": d.predicted_resident_blocks * self.cost.block_size,
-               "est_prefill_s": round(d.est_prefill_s, 4), "scores": d.scores}
+               "est_prefill_s": round(d.est_prefill_s, 4), "scores": d.scores,
+               "image_capped": capped, "decoding_on_worker": load.n_decoding()}
         headers = {"x-kvroute-worker": load.name, "x-kvroute-decision-ms": f"{decision_s * 1e3:.3f}"}
         resp: web.StreamResponse | None = None
         prefilled = False
@@ -192,6 +209,27 @@ class Router:
             load.inflight.pop(rid, None)
             row["router_e2e_s"] = round(time.perf_counter() - t0, 4)
             self.log_rows.append(row)
+
+    def _maybe_cap(self, body: dict, conv: str, load: WorkerLoad) -> bool:
+        cap = self.cfg.image_cap_tokens
+        if not cap or "messages" not in body:
+            return False
+        if conv not in self._capped_conv:
+            self._capped_conv[conv] = load.n_decoding() >= self.cfg.cap_when_decoding
+        if not self._capped_conv[conv]:
+            return False
+        changed = False
+        for m in body["messages"]:
+            if not isinstance(m.get("content"), list):
+                continue
+            for part in m["content"]:
+                url = (part.get("image_url") or {}).get("url", "") if part.get("type") == "image_url" else ""
+                if url.startswith("data:"):
+                    new = self._small.get(url) or self._small.setdefault(url, downscale_data_url(url, cap))
+                    if new != url:
+                        part["image_url"]["url"] = new
+                        changed = True
+        return changed
 
     # A pooled keep-alive connection can be closed by the worker just as the router reuses it
     # (run 2: one request failed in 6 ms with ServerDisconnectedError, never reaching vLLM).
@@ -269,6 +307,27 @@ class Router:
         with p.open("w") as f:
             for r in self.log_rows:
                 f.write(json.dumps(r) + "\n")
+
+
+PATCH_PX = 28
+
+
+def downscale_data_url(url: str, cap_tokens: int) -> str:
+    """Shrink a base64 image so ceil(w/28) * ceil(h/28) <= cap_tokens; never upscales.
+    Deterministic, so every turn of a conversation sends the same bytes."""
+    from PIL import Image
+    head, b64 = url.split(",", 1)
+    img = Image.open(io.BytesIO(base64.b64decode(b64)))
+    w, h = img.size
+    s = 1.0
+    while math.ceil(w * s / PATCH_PX) * math.ceil(h * s / PATCH_PX) > cap_tokens:
+        s *= 0.97
+    if s == 1.0:
+        return url
+    img = img.convert("RGB").resize((max(PATCH_PX, int(w * s)), max(PATCH_PX, int(h * s))))
+    buf = io.BytesIO()
+    img.save(buf, format="JPEG", quality=95)
+    return "data:image/jpeg;base64," + base64.b64encode(buf.getvalue()).decode()
 
 
 def messages_of(body: dict) -> list[dict]:
@@ -390,10 +449,14 @@ def main() -> None:
     ap.add_argument("--capacity-blocks", type=int, help="per-worker KV blocks; default: read from /metrics")
     ap.add_argument("--port", type=int, default=8000)
     ap.add_argument("--decision-log", default="router_decisions.jsonl")
+    ap.add_argument("--image-cap", type=int, default=0, help="downscale images to <= this many tokens")
+    ap.add_argument("--cap-when-decoding", type=int, default=0,
+                    help="only for conversations starting on a worker with >= this many decoding")
     a = ap.parse_args()
     cost = CostModel.from_calibration(a.cost) if a.cost else CostModel(block_size=16)
     cfg = RouterConfig(workers=a.workers.split(","), policy=a.policy, alpha=a.alpha, cost=cost,
-                       capacity_blocks=a.capacity_blocks, decision_log=a.decision_log)
+                       capacity_blocks=a.capacity_blocks, decision_log=a.decision_log,
+                       image_cap_tokens=a.image_cap, cap_when_decoding=a.cap_when_decoding)
     web.run_app(make_app(cfg), host="127.0.0.1", port=a.port, access_log=None)
 
 

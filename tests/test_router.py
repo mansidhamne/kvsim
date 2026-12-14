@@ -270,3 +270,37 @@ def test_v2_counts_decoding_requests():
     info = prompt_info([{"role": "user", "content": "hello " * 300}], 16)
     assert decide(make_policy("cache_aware", 0), info, "n", loads, idx, COST, 1.0).wid in (0, 1)
     assert decide(CacheAwareV2(np.random.default_rng(0)), info, "n", loads, idx, COST, 1.0).wid == 1
+
+
+def test_downscale_data_url_caps_tokens_and_is_deterministic():
+    import base64, io, math
+    from PIL import Image
+    from router.server import downscale_data_url
+    buf = io.BytesIO()
+    Image.new("RGB", (1600, 900), (40, 90, 160)).save(buf, format="PNG")
+    url = "data:image/png;base64," + base64.b64encode(buf.getvalue()).decode()
+    small = downscale_data_url(url, 384)
+    assert small == downscale_data_url(url, 384)             # same bytes every turn
+    w, h = Image.open(io.BytesIO(base64.b64decode(small.split(",", 1)[1]))).size
+    assert math.ceil(w / 28) * math.ceil(h / 28) <= 384
+    assert downscale_data_url(small, 4096) == small          # never upscales
+
+
+def test_router_caps_images_only_for_conversations_started_under_load():
+    tr, pool = generate_trace(SMALL), ImagePool()
+
+    async def go(when):
+        async with MockCluster(2, MockConfig(time_scale=20, cache_blocks=2000)) as cl:
+            cfg = RouterConfig(cl.urls, policy="session_affinity", cost=COST,
+                               image_cap_tokens=64, cap_when_decoding=when)
+            async with RouterRunner(cfg) as rr:
+                await asyncio.sleep(0.6)
+                recs = await replay(tr, pool, [rr.url], time_scale=20)
+                return recs, list(rr.router.log_rows)
+
+    recs, log = asyncio.run(go(0))                          # always: every image shrinks
+    assert summarize(recs)["errors"] == 0
+    capped = {r["conv"] for r in log if r["image_capped"]}
+    assert capped and all(r["image_capped"] for r in log if r["conv"] in capped)
+    _, log = asyncio.run(go(10_000))                         # threshold never reached
+    assert not any(r["image_capped"] for r in log)

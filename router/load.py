@@ -46,6 +46,9 @@ class WorkerLoad:
         total = sum(f.full_prefill_s if blind else f.est_prefill_s for f in pend)
         return max(0.0, total - (now - min(f.sent_at for f in pend)))
 
+    def n_decoding(self) -> int:
+        return sum(1 for f in self.inflight.values() if f.first_token_at is not None)
+
     def n_inflight(self) -> int:
         return len(self.inflight)
 
