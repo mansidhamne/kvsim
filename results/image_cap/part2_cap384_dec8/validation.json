@@ -1,0 +1,226 @@
+{
+  "ok": true,
+  "counts": {
+    "PASS": 36,
+    "WARN": 0,
+    "FAIL": 0
+  },
+  "checks": [
+    {
+      "step": "phase3",
+      "name": "visionarena cache=full load=3.6 seed=0 convs: every policy replayed the same trace",
+      "status": "PASS",
+      "detail": "fingerprints ['ac19a7035408']"
+    },
+    {
+      "step": "phase3",
+      "name": "visionarena cache=full load=3.6 seed=1 convs: every policy replayed the same trace",
+      "status": "PASS",
+      "detail": "fingerprints ['8346386e9d95']"
+    },
+    {
+      "step": "phase3",
+      "name": "visionarena cache=full load=4.2 seed=0 convs: every policy replayed the same trace",
+      "status": "PASS",
+      "detail": "fingerprints ['bbf02f3527f6']"
+    },
+    {
+      "step": "phase3",
+      "name": "visionarena cache=full load=4.2 seed=1 convs: every policy replayed the same trace",
+      "status": "PASS",
+      "detail": "fingerprints ['b288e52f97bb']"
+    },
+    {
+      "step": "phase3",
+      "name": "visionarena cache=full load=4.8 seed=0 convs: every policy replayed the same trace",
+      "status": "PASS",
+      "detail": "fingerprints ['e9e773b9f188']"
+    },
+    {
+      "step": "phase3",
+      "name": "visionarena cache=full load=4.8 seed=1 convs: every policy replayed the same trace",
+      "status": "PASS",
+      "detail": "fingerprints ['4f5642e16739']"
+    },
+    {
+      "step": "phase3",
+      "name": "visionarena cache=full load=3.6 seed=0 convs / session_affinity: worker caches reset before the run",
+      "status": "PASS",
+      "detail": "[True, True]"
+    },
+    {
+      "step": "phase3",
+      "name": "visionarena cache=full load=3.6 seed=0 convs / session_affinity: no failed requests",
+      "status": "PASS",
+      "detail": "1389 measured"
+    },
+    {
+      "step": "phase3",
+      "name": "visionarena cache=full load=3.6 seed=0 convs / session_affinity: server cache hits match client",
+      "status": "PASS",
+      "detail": "server 279264 vs client 279264"
+    },
+    {
+      "step": "phase3",
+      "name": "visionarena cache=full load=3.6 seed=0 convs / session_affinity: router's prefill estimates are realistic",
+      "status": "PASS",
+      "detail": "median estimate / measured TTFT = 0.96 over 613 mostly-uncached requests with no backlog (should be 0.5-2)"
+    },
+    {
+      "step": "phase3",
+      "name": "visionarena cache=full load=3.6 seed=1 convs / session_affinity: worker caches reset before the run",
+      "status": "PASS",
+      "detail": "[True, True]"
+    },
+    {
+      "step": "phase3",
+      "name": "visionarena cache=full load=3.6 seed=1 convs / session_affinity: no failed requests",
+      "status": "PASS",
+      "detail": "1411 measured"
+    },
+    {
+      "step": "phase3",
+      "name": "visionarena cache=full load=3.6 seed=1 convs / session_affinity: server cache hits match client",
+      "status": "PASS",
+      "detail": "server 324832 vs client 324832"
+    },
+    {
+      "step": "phase3",
+      "name": "visionarena cache=full load=3.6 seed=1 convs / session_affinity: router's prefill estimates are realistic",
+      "status": "PASS",
+      "detail": "median estimate / measured TTFT = 1.06 over 623 mostly-uncached requests with no backlog (should be 0.5-2)"
+    },
+    {
+      "step": "phase3",
+      "name": "visionarena cache=full load=4.2 seed=0 convs / session_affinity: worker caches reset before the run",
+      "status": "PASS",
+      "detail": "[True, True]"
+    },
+    {
+      "step": "phase3",
+      "name": "visionarena cache=full load=4.2 seed=0 convs / session_affinity: no failed requests",
+      "status": "PASS",
+      "detail": "1591 measured"
+    },
+    {
+      "step": "phase3",
+      "name": "visionarena cache=full load=4.2 seed=0 convs / session_affinity: server cache hits match client",
+      "status": "PASS",
+      "detail": "server 308016 vs client 308016"
+    },
+    {
+      "step": "phase3",
+      "name": "visionarena cache=full load=4.2 seed=0 convs / session_affinity: router's prefill estimates are realistic",
+      "status": "PASS",
+      "detail": "median estimate / measured TTFT = 0.84 over 525 mostly-uncached requests with no backlog (should be 0.5-2)"
+    },
+    {
+      "step": "phase3",
+      "name": "visionarena cache=full load=4.2 seed=1 convs / session_affinity: worker caches reset before the run",
+      "status": "PASS",
+      "detail": "[True, True]"
+    },
+    {
+      "step": "phase3",
+      "name": "visionarena cache=full load=4.2 seed=1 convs / session_affinity: no failed requests",
+      "status": "PASS",
+      "detail": "1592 measured"
+    },
+    {
+      "step": "phase3",
+      "name": "visionarena cache=full load=4.2 seed=1 convs / session_affinity: server cache hits match client",
+      "status": "PASS",
+      "detail": "server 324784 vs client 324784"
+    },
+    {
+      "step": "phase3",
+      "name": "visionarena cache=full load=4.2 seed=1 convs / session_affinity: router's prefill estimates are realistic",
+      "status": "PASS",
+      "detail": "median estimate / measured TTFT = 0.94 over 540 mostly-uncached requests with no backlog (should be 0.5-2)"
+    },
+    {
+      "step": "phase3",
+      "name": "visionarena cache=full load=4.8 seed=0 convs / session_affinity: worker caches reset before the run",
+      "status": "PASS",
+      "detail": "[True, True]"
+    },
+    {
+      "step": "phase3",
+      "name": "visionarena cache=full load=4.8 seed=0 convs / session_affinity: no failed requests",
+      "status": "PASS",
+      "detail": "1815 measured"
+    },
+    {
+      "step": "phase3",
+      "name": "visionarena cache=full load=4.8 seed=0 convs / session_affinity: server cache hits match client",
+      "status": "PASS",
+      "detail": "server 318128 vs client 318128"
+    },
+    {
+      "step": "phase3",
+      "name": "visionarena cache=full load=4.8 seed=0 convs / session_affinity: router's prefill estimates are realistic",
+      "status": "PASS",
+      "detail": "median estimate / measured TTFT = 0.71 over 442 mostly-uncached requests with no backlog (should be 0.5-2)"
+    },
+    {
+      "step": "phase3",
+      "name": "visionarena cache=full load=4.8 seed=1 convs / session_affinity: worker caches reset before the run",
+      "status": "PASS",
+      "detail": "[True, True]"
+    },
+    {
+      "step": "phase3",
+      "name": "visionarena cache=full load=4.8 seed=1 convs / session_affinity: no failed requests",
+      "status": "PASS",
+      "detail": "1799 measured"
+    },
+    {
+      "step": "phase3",
+      "name": "visionarena cache=full load=4.8 seed=1 convs / session_affinity: server cache hits match client",
+      "status": "PASS",
+      "detail": "server 320560 vs client 320560"
+    },
+    {
+      "step": "phase3",
+      "name": "visionarena cache=full load=4.8 seed=1 convs / session_affinity: router's prefill estimates are realistic",
+      "status": "PASS",
+      "detail": "median estimate / measured TTFT = 0.67 over 411 mostly-uncached requests with no backlog (should be 0.5-2)"
+    },
+    {
+      "step": "phase3b",
+      "name": "visionarena cache=full load=3.6 seed=0 / session_affinity: multimodal and encoder caches reset",
+      "status": "PASS",
+      "detail": "[{'prefix': True, 'mm': True, 'encoder': True}, {'prefix': True, 'mm': True, 'encoder': True}]"
+    },
+    {
+      "step": "phase3b",
+      "name": "visionarena cache=full load=3.6 seed=1 / session_affinity: multimodal and encoder caches reset",
+      "status": "PASS",
+      "detail": "[{'prefix': True, 'mm': True, 'encoder': True}, {'prefix': True, 'mm': True, 'encoder': True}]"
+    },
+    {
+      "step": "phase3b",
+      "name": "visionarena cache=full load=4.2 seed=0 / session_affinity: multimodal and encoder caches reset",
+      "status": "PASS",
+      "detail": "[{'prefix': True, 'mm': True, 'encoder': True}, {'prefix': True, 'mm': True, 'encoder': True}]"
+    },
+    {
+      "step": "phase3b",
+      "name": "visionarena cache=full load=4.2 seed=1 / session_affinity: multimodal and encoder caches reset",
+      "status": "PASS",
+      "detail": "[{'prefix': True, 'mm': True, 'encoder': True}, {'prefix': True, 'mm': True, 'encoder': True}]"
+    },
+    {
+      "step": "phase3b",
+      "name": "visionarena cache=full load=4.8 seed=0 / session_affinity: multimodal and encoder caches reset",
+      "status": "PASS",
+      "detail": "[{'prefix': True, 'mm': True, 'encoder': True}, {'prefix': True, 'mm': True, 'encoder': True}]"
+    },
+    {
+      "step": "phase3b",
+      "name": "visionarena cache=full load=4.8 seed=1 / session_affinity: multimodal and encoder caches reset",
+      "status": "PASS",
+      "detail": "[{'prefix': True, 'mm': True, 'encoder': True}, {'prefix': True, 'mm': True, 'encoder': True}]"
+    }
+  ]
+}
