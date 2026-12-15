@@ -7,6 +7,11 @@ on three kinds of images, worst case first:
   chartqa   charts and plots                        HuggingFaceM4/ChartQA, test
   pope      natural photos, yes/no object questions lmms-lab/POPE, test
 
+Also scores every image with the router's text detector (router/textdetect.py) and saves per
+question: dataset, index, text score, and the score at each cap, so any content-aware policy
+can be evaluated offline. With --va-shard, also scores VisionArena images (scores only) to see
+how many real-traffic images the detector would protect.
+
 Offline vLLM, greedy, short answers. Results only (scores and timings), never images or replies.
 
     python -m deploy.resolution_quality --n 300 --caps 0 1024 576 384 256 --out /kaggle/working/resq
@@ -69,6 +74,8 @@ def main() -> None:
     ap.add_argument("--caps", type=int, nargs="+", default=[0, 1024, 576, 384, 256])
     ap.add_argument("--sets", nargs="+", default=list(SETS))
     ap.add_argument("--model", default="Qwen/Qwen2-VL-2B-Instruct")
+    ap.add_argument("--va-shard", type=int, default=None, help="also score this VisionArena shard")
+    ap.add_argument("--va-n", type=int, default=1000)
     ap.add_argument("--out", required=True)
     a = ap.parse_args()
     out = Path(a.out)
@@ -91,6 +98,34 @@ def main() -> None:
         except Exception as e:  # one missing dataset should not sink the run
             print(f"{name}: skipped ({type(e).__name__}: {e})")
 
+    from router.textdetect import text_area_frac
+    items = []
+    det_s = []
+    for name, rows in data.items():
+        for i, (img, _, _) in enumerate(rows):
+            t0 = time.perf_counter()
+            items.append({"set": name, "i": i, "text_frac": text_area_frac(img), "acc": {}})
+            det_s.append(time.perf_counter() - t0)
+    print(f"text detector: {1000 * sum(det_s) / max(1, len(det_s)):.0f} ms/image on CPU")
+    if a.va_shard is not None:
+        import io
+        from huggingface_hub import hf_hub_download
+        from PIL import Image
+        from bench.traces.visionarena import load_rows
+        fn = f"data/train-{a.va_shard:05d}-of-00043.parquet"
+        path = hf_hub_download("lmarena-ai/VisionArena-Chat", fn, repo_type="dataset",
+                               local_dir=str(out.parent / "va_data"))
+        va = []
+        for r in load_rows([path], a.va_n, columns=["images"]):
+            imgs = r.get("images") or []
+            if imgs:
+                raw = imgs[0]["bytes"] if isinstance(imgs[0], dict) else imgs[0]
+                im = Image.open(io.BytesIO(raw))
+                w, h = im.size
+                va.append({"text_frac": text_area_frac(im),
+                           "tokens": math.ceil(w / PATCH) * math.ceil(h / PATCH)})
+        (out / "visionarena_text_scores.json").write_text(json.dumps(va))
+        print(f"visionarena: scored {len(va)} images")
     llm = LLM(model=a.model, dtype="half", max_model_len=8192, gpu_memory_utilization=0.9,
               limit_mm_per_prompt={"image": 1})
     sp = SamplingParams(temperature=0, max_tokens=16)
@@ -104,6 +139,9 @@ def main() -> None:
             outs = llm.generate(prompts, sp, use_tqdm=False)
             wall = time.perf_counter() - t0
             acc = [score(name, o.outputs[0].text, g) for o, (_, _, g) in zip(outs, rows)]
+            for it in items:
+                if it["set"] == name:
+                    it["acc"][str(cap)] = acc[it["i"]]
             ptoks = [len(o.prompt_token_ids) for o in outs]
             row = {"set": name, "cap": cap, "n": len(rows), "accuracy": sum(acc) / len(acc),
                    "prompt_tokens_mean": sum(ptoks) / len(ptoks), "prompt_tokens_max": max(ptoks),
@@ -112,6 +150,7 @@ def main() -> None:
             print(f"{name:8} cap {cap or 'full':>5}  acc {row['accuracy']:.3f}  "
                   f"prompt tokens {row['prompt_tokens_mean']:6.0f}  {row['s_per_request'] * 1000:6.1f} ms/req")
             (out / "results.json").write_text(json.dumps(results, indent=1))
+            (out / "items.json").write_text(json.dumps(items))
 
 
 if __name__ == "__main__":

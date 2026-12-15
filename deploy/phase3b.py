@@ -58,6 +58,7 @@ class Phase3bConfig:
     time_scale: float = 1.0                    # >1 only for mock tests
     image_cap_tokens: int = 0                  # router-side image downscaling (0 = off)
     cap_when_decoding: int = 0
+    protect_text_frac: float = 0.0
     va_paths: tuple[str, ...] = ()             # VisionArena parquet files (local paths)
     va_max_rows: int = 5000
     va_overrides: dict = field(default_factory=dict)
@@ -150,7 +151,8 @@ async def run_cell(urls, policy, trace, pool, cost: CostModel, cfg: Phase3bConfi
     before = await worker_counters(urls)
     await snapshot_metrics(urls, out_dir / "metrics_before.json")
     rcfg = RouterConfig(workers=urls, policy=policy, alpha=cfg.alpha, cost=cost, seed=labels["seed"],
-                        image_cap_tokens=cfg.image_cap_tokens, cap_when_decoding=cfg.cap_when_decoding)
+                        image_cap_tokens=cfg.image_cap_tokens, cap_when_decoding=cfg.cap_when_decoding,
+                        protect_text_frac=cfg.protect_text_frac)
     t0 = time.perf_counter()
     async with RouterRunner(rcfg) as rr:
         await asyncio.sleep(1.0)                  # first /metrics scrape (KV capacity)
@@ -181,6 +183,7 @@ async def run_cell(urls, policy, trace, pool, cost: CostModel, cfg: Phase3bConfi
         "wall_s": round(wall, 1), "resets": resets, "router_capacity_blocks": capacity,
         "router_retries": retries, "history": opts.history,
         "image_cap": {"tokens": cfg.image_cap_tokens, "when_decoding": cfg.cap_when_decoding,
+                      "protect_text_frac": cfg.protect_text_frac,
                       "capped_requests": sum(1 for d in decisions if d.get("image_capped")),
                       "capped_convs": len({d["conv"] for d in decisions if d.get("image_capped")}),
                       "convs": len({d["conv"] for d in decisions})},

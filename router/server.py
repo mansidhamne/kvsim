@@ -65,6 +65,9 @@ class RouterConfig:
     # tokens (Qwen2-VL: one per 28x28 px) on every turn, so its cached prefix stays identical.
     image_cap_tokens: int = 0               # 0 = off
     cap_when_decoding: int = 0              # 0 = always cap
+    # content-aware: images whose detected text covers >= this share of the area are left at
+    # full resolution (router/textdetect.py); 0 = off
+    protect_text_frac: float = 0.0
 
 
 class Router:
@@ -133,7 +136,7 @@ class Router:
         self.counters["decision_s_sum"] += decision_s
 
         load = self.loads[d.wid]
-        capped = self._maybe_cap(body, conv, load)
+        capped = await self._maybe_cap(body, conv, load)
         if capped:     # the prompt changed: re-hash so the cache index sees what the engine sees
             info = prompt_info(messages_of(body), self.cost.block_size,
                                self.cost.image_cost_multiplier, self._img_cache)
@@ -210,7 +213,7 @@ class Router:
             row["router_e2e_s"] = round(time.perf_counter() - t0, 4)
             self.log_rows.append(row)
 
-    def _maybe_cap(self, body: dict, conv: str, load: WorkerLoad) -> bool:
+    async def _maybe_cap(self, body: dict, conv: str, load: WorkerLoad) -> bool:
         cap = self.cfg.image_cap_tokens
         if not cap or "messages" not in body:
             return False
@@ -225,7 +228,10 @@ class Router:
             for part in m["content"]:
                 url = (part.get("image_url") or {}).get("url", "") if part.get("type") == "image_url" else ""
                 if url.startswith("data:"):
-                    new = self._small.get(url) or self._small.setdefault(url, downscale_data_url(url, cap))
+                    new = self._small.get(url)
+                    if new is None:     # off the event loop: decoding + text detection take ~0.1 s
+                        new = await asyncio.to_thread(downscale_data_url, url, cap, self.cfg.protect_text_frac)
+                        self._small[url] = new
                     if new != url:
                         part["image_url"]["url"] = new
                         changed = True
@@ -312,13 +318,20 @@ class Router:
 PATCH_PX = 28
 
 
-def downscale_data_url(url: str, cap_tokens: int) -> str:
+def downscale_data_url(url: str, cap_tokens: int, protect_text_frac: float = 0.0) -> str:
     """Shrink a base64 image so ceil(w/28) * ceil(h/28) <= cap_tokens; never upscales.
-    Deterministic, so every turn of a conversation sends the same bytes."""
+    With protect_text_frac > 0, an image whose detected text covers at least that share of its
+    area is returned unchanged. Deterministic, so every turn of a conversation sends the same bytes."""
     from PIL import Image
     head, b64 = url.split(",", 1)
     img = Image.open(io.BytesIO(base64.b64decode(b64)))
     w, h = img.size
+    if math.ceil(w / PATCH_PX) * math.ceil(h / PATCH_PX) <= cap_tokens:
+        return url
+    if protect_text_frac > 0:
+        from .textdetect import text_area_frac
+        if text_area_frac(img) >= protect_text_frac:
+            return url
     s = 1.0
     while math.ceil(w * s / PATCH_PX) * math.ceil(h * s / PATCH_PX) > cap_tokens:
         s *= 0.97
@@ -452,11 +465,14 @@ def main() -> None:
     ap.add_argument("--image-cap", type=int, default=0, help="downscale images to <= this many tokens")
     ap.add_argument("--cap-when-decoding", type=int, default=0,
                     help="only for conversations starting on a worker with >= this many decoding")
+    ap.add_argument("--protect-text", type=float, default=0.0,
+                    help="leave images whose detected text covers >= this share of the area uncapped")
     a = ap.parse_args()
     cost = CostModel.from_calibration(a.cost) if a.cost else CostModel(block_size=16)
     cfg = RouterConfig(workers=a.workers.split(","), policy=a.policy, alpha=a.alpha, cost=cost,
                        capacity_blocks=a.capacity_blocks, decision_log=a.decision_log,
-                       image_cap_tokens=a.image_cap, cap_when_decoding=a.cap_when_decoding)
+                       image_cap_tokens=a.image_cap, cap_when_decoding=a.cap_when_decoding,
+                       protect_text_frac=a.protect_text)
     web.run_app(make_app(cfg), host="127.0.0.1", port=a.port, access_log=None)
 
 

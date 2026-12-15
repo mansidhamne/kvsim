@@ -250,7 +250,8 @@ def phase3b_cmd(a: argparse.Namespace) -> int:
         va_paths=tuple(inputs.get("va_paths", ())), va_max_rows=a.va_max_rows, va_overrides=va_over,
         mooncake_path=inputs.get("mooncake_path", ""),
         synthetic_overrides={"think_mean_s": 4.0, "pool_size": 16} if a.quick else {},
-        history=a.history, image_cap_tokens=a.image_cap, cap_when_decoding=a.cap_when_decoding)
+        history=a.history, image_cap_tokens=a.image_cap, cap_when_decoding=a.cap_when_decoding,
+        protect_text_frac=a.protect_text)
     # size the scarce caches from the first trace's live working set
     tr, pool, _ = TraceFactory(cfg).build(cfg.loads[-1], cfg.seeds[0])
     ws = workload_stats(tr, pool, cost.block_size)
@@ -371,6 +372,8 @@ def main() -> None:
                      help="router downscales images to <= this many visual tokens (0 = off)")
     p3b.add_argument("--cap-when-decoding", type=int, default=0,
                      help="with --image-cap: only conversations starting on a worker with >= this many decoding")
+    p3b.add_argument("--protect-text", type=float, default=0.0,
+                     help="with --image-cap: leave images whose detected text covers >= this share uncapped")
     p3b.add_argument("--history", default="own", choices=["own", "canned"],
                      help="assistant turns in follow-ups: the model's own replies (real chat) or the "
                           "trace's canned replies (identical prompts, but replies never hit the cache)")

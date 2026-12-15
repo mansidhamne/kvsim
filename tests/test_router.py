@@ -304,3 +304,21 @@ def test_router_caps_images_only_for_conversations_started_under_load():
     assert capped and all(r["image_capped"] for r in log if r["conv"] in capped)
     _, log = asyncio.run(go(10_000))                         # threshold never reached
     assert not any(r["image_capped"] for r in log)
+
+
+def test_downscale_leaves_text_heavy_images_alone():
+    import base64, io
+    import pytest
+    pytest.importorskip("rapidocr_onnxruntime")
+    from PIL import Image, ImageDraw, ImageFont
+    from router.server import downscale_data_url
+    img = Image.new("RGB", (1600, 1000), (230, 230, 230))
+    d = ImageDraw.Draw(img)
+    for i in range(8):
+        d.text((40, 40 + i * 120), "Total revenue 12,345 STOP here", fill=(10, 10, 10),
+               font=ImageFont.load_default(size=60))
+    buf = io.BytesIO()
+    img.save(buf, format="PNG")
+    url = "data:image/png;base64," + base64.b64encode(buf.getvalue()).decode()
+    assert downscale_data_url(url, 384, protect_text_frac=0.05) == url
+    assert downscale_data_url(url, 384) != url
