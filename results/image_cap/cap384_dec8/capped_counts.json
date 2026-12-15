@@ -1,0 +1,74 @@
+[
+ {
+  "load": 1.2,
+  "seed": 0,
+  "tokens": 384,
+  "when_decoding": 8,
+  "capped_requests": 61,
+  "capped_convs": 49,
+  "convs": 387
+ },
+ {
+  "load": 1.2,
+  "seed": 1,
+  "tokens": 384,
+  "when_decoding": 8,
+  "capped_requests": 51,
+  "capped_convs": 39,
+  "convs": 441
+ },
+ {
+  "load": 1.8,
+  "seed": 0,
+  "tokens": 384,
+  "when_decoding": 8,
+  "capped_requests": 284,
+  "capped_convs": 225,
+  "convs": 612
+ },
+ {
+  "load": 1.8,
+  "seed": 1,
+  "tokens": 384,
+  "when_decoding": 8,
+  "capped_requests": 427,
+  "capped_convs": 327,
+  "convs": 650
+ },
+ {
+  "load": 2.4,
+  "seed": 0,
+  "tokens": 384,
+  "when_decoding": 8,
+  "capped_requests": 637,
+  "capped_convs": 504,
+  "convs": 833
+ },
+ {
+  "load": 2.4,
+  "seed": 1,
+  "tokens": 384,
+  "when_decoding": 8,
+  "capped_requests": 696,
+  "capped_convs": 552,
+  "convs": 864
+ },
+ {
+  "load": 3.0,
+  "seed": 0,
+  "tokens": 384,
+  "when_decoding": 8,
+  "capped_requests": 923,
+  "capped_convs": 722,
+  "convs": 1049
+ },
+ {
+  "load": 3.0,
+  "seed": 1,
+  "tokens": 384,
+  "when_decoding": 8,
+  "capped_requests": 965,
+  "capped_convs": 759,
+  "convs": 1061
+ }
+]

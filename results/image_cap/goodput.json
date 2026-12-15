@@ -1,0 +1,237 @@
+{
+ "slo_ttft_s": 2.0,
+ "slo_tpot_s": 0.1,
+ "target": 0.9,
+ "curves": [
+  {
+   "setting": "cap384_dec8 \u00b7 session-affinity",
+   "loads": [
+    1.2,
+    1.8,
+    2.4,
+    3.0
+   ],
+   "attain_mean": [
+    0.9891323248130759,
+    0.9675730687275388,
+    0.979943025780893,
+    0.9708342902267938
+   ],
+   "n": [
+    912,
+    1374,
+    1843,
+    2228
+   ],
+   "seeds": [
+    0,
+    1
+   ],
+   "goodput": 3.0,
+   "bound": "lower",
+   "goodput_per_seed": [
+    3.0,
+    3.0
+   ],
+   "source": [
+    "raw"
+   ]
+  },
+  {
+   "setting": "full \u00b7 session-affinity",
+   "loads": [
+    1.2,
+    1.8,
+    2.4,
+    3.0
+   ],
+   "attain_mean": [
+    0.9813510693792384,
+    0.7261234615017651,
+    0.2027254120562064,
+    0.10951051374099009
+   ],
+   "n": [
+    912,
+    1374,
+    1843,
+    2228
+   ],
+   "seeds": [
+    0,
+    1
+   ],
+   "goodput": 1.3912435807139465,
+   "bound": "exact",
+   "goodput_per_seed": [
+    1.5907393652937203,
+    1.3267415730337078
+   ],
+   "source": [
+    "raw"
+   ]
+  }
+ ],
+ "cells": [
+  {
+   "setting": "full \u00b7 session-affinity",
+   "load": 1.2,
+   "seed": 0,
+   "source": "raw",
+   "n": 426,
+   "attain": 0.9812206572769953,
+   "attain_ttft": 0.9859154929577465,
+   "attain_tpot": 0.9953051643192489
+  },
+  {
+   "setting": "full \u00b7 session-affinity",
+   "load": 1.2,
+   "seed": 1,
+   "source": "raw",
+   "n": 486,
+   "attain": 0.9814814814814815,
+   "attain_ttft": 0.98559670781893,
+   "attain_tpot": 0.9958847736625515
+  },
+  {
+   "setting": "full \u00b7 session-affinity",
+   "load": 1.8,
+   "seed": 0,
+   "source": "raw",
+   "n": 669,
+   "attain": 0.8565022421524664,
+   "attain_ttft": 0.929745889387145,
+   "attain_tpot": 0.9043348281016442
+  },
+  {
+   "setting": "full \u00b7 session-affinity",
+   "load": 1.8,
+   "seed": 1,
+   "source": "raw",
+   "n": 705,
+   "attain": 0.5957446808510638,
+   "attain_ttft": 0.8283687943262411,
+   "attain_tpot": 0.6539007092198581
+  },
+  {
+   "setting": "full \u00b7 session-affinity",
+   "load": 2.4,
+   "seed": 0,
+   "source": "raw",
+   "n": 924,
+   "attain": 0.27813852813852813,
+   "attain_ttft": 0.711038961038961,
+   "attain_tpot": 0.31277056277056275
+  },
+  {
+   "setting": "full \u00b7 session-affinity",
+   "load": 2.4,
+   "seed": 1,
+   "source": "raw",
+   "n": 919,
+   "attain": 0.12731229597388466,
+   "attain_ttft": 0.5778019586507073,
+   "attain_tpot": 0.15669205658324264
+  },
+  {
+   "setting": "full \u00b7 session-affinity",
+   "load": 3.0,
+   "seed": 0,
+   "source": "raw",
+   "n": 1113,
+   "attain": 0.10422282120395328,
+   "attain_ttft": 0.24887690925426775,
+   "attain_tpot": 0.1078167115902965
+  },
+  {
+   "setting": "full \u00b7 session-affinity",
+   "load": 3.0,
+   "seed": 1,
+   "source": "raw",
+   "n": 1115,
+   "attain": 0.1147982062780269,
+   "attain_ttft": 0.16053811659192826,
+   "attain_tpot": 0.11569506726457399
+  },
+  {
+   "setting": "cap384_dec8 \u00b7 session-affinity",
+   "load": 1.2,
+   "seed": 0,
+   "source": "raw",
+   "n": 426,
+   "attain": 0.9906103286384976,
+   "attain_ttft": 0.9929577464788732,
+   "attain_tpot": 0.9976525821596244
+  },
+  {
+   "setting": "cap384_dec8 \u00b7 session-affinity",
+   "load": 1.2,
+   "seed": 1,
+   "source": "raw",
+   "n": 486,
+   "attain": 0.9876543209876543,
+   "attain_ttft": 0.9938271604938271,
+   "attain_tpot": 0.9938271604938271
+  },
+  {
+   "setting": "cap384_dec8 \u00b7 session-affinity",
+   "load": 1.8,
+   "seed": 0,
+   "source": "raw",
+   "n": 669,
+   "attain": 0.9521674140508222,
+   "attain_ttft": 0.9551569506726457,
+   "attain_tpot": 0.9970104633781763
+  },
+  {
+   "setting": "cap384_dec8 \u00b7 session-affinity",
+   "load": 1.8,
+   "seed": 1,
+   "source": "raw",
+   "n": 705,
+   "attain": 0.9829787234042553,
+   "attain_ttft": 0.9843971631205674,
+   "attain_tpot": 0.9971631205673759
+  },
+  {
+   "setting": "cap384_dec8 \u00b7 session-affinity",
+   "load": 2.4,
+   "seed": 0,
+   "source": "raw",
+   "n": 924,
+   "attain": 0.9729437229437229,
+   "attain_ttft": 0.9751082251082251,
+   "attain_tpot": 0.9967532467532467
+  },
+  {
+   "setting": "cap384_dec8 \u00b7 session-affinity",
+   "load": 2.4,
+   "seed": 1,
+   "source": "raw",
+   "n": 919,
+   "attain": 0.9869423286180631,
+   "attain_ttft": 0.9945593035908596,
+   "attain_tpot": 0.9923830250272034
+  },
+  {
+   "setting": "cap384_dec8 \u00b7 session-affinity",
+   "load": 3.0,
+   "seed": 0,
+   "source": "raw",
+   "n": 1113,
+   "attain": 0.9802336028751123,
+   "attain_ttft": 0.9901168014375562,
+   "attain_tpot": 0.9901168014375562
+  },
+  {
+   "setting": "cap384_dec8 \u00b7 session-affinity",
+   "load": 3.0,
+   "seed": 1,
+   "source": "raw",
+   "n": 1115,
+   "attain": 0.9614349775784753,
+   "attain_ttft": 0.9757847533632287,
+   "attain_tpot": 0.9847533632286996
+  }
+ ]
+}
