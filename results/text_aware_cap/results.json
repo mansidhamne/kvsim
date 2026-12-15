@@ -1,0 +1,52 @@
+[
+ {
+  "set": "textvqa",
+  "cap": 0,
+  "n": 300,
+  "accuracy": 0.7844444444444445,
+  "prompt_tokens_mean": 1013.57,
+  "prompt_tokens_max": 1411,
+  "wall_s": 184.15317553399996,
+  "s_per_request": 0.6138439184466665
+ },
+ {
+  "set": "textvqa",
+  "cap": 1024,
+  "n": 300,
+  "accuracy": 0.7766666666666666,
+  "prompt_tokens_mean": 949.4666666666667,
+  "prompt_tokens_max": 1044,
+  "wall_s": 148.13757253899985,
+  "s_per_request": 0.4937919084633328
+ },
+ {
+  "set": "textvqa",
+  "cap": 576,
+  "n": 300,
+  "accuracy": 0.7411111111111112,
+  "prompt_tokens_mean": 577.8866666666667,
+  "prompt_tokens_max": 618,
+  "wall_s": 80.73269382099988,
+  "s_per_request": 0.26910897940333295
+ },
+ {
+  "set": "textvqa",
+  "cap": 384,
+  "n": 300,
+  "accuracy": 0.7255555555555555,
+  "prompt_tokens_mean": 402.6166666666667,
+  "prompt_tokens_max": 429,
+  "wall_s": 49.89703139299991,
+  "s_per_request": 0.16632343797666635
+ },
+ {
+  "set": "chartqa",
+  "cap": 0,
+  "n": 300,
+  "accuracy": 0.5866666666666667,
+  "prompt_tokens_mean": 452.10333333333335,
+  "prompt_tokens_max": 1068,
+  "wall_s": 48.885754989000134,
+  "s_per_request": 0.16295251663000043
+ }
+]
